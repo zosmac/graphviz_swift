@@ -84,17 +84,27 @@ extension FocusedValues {
             VStack(spacing: 0.0) {
                 HStack {
                     Button("Overview", systemImage: "house") {
-                        attributesDocPage.loadHome()
+                        attributesDocPage.overview()
                     }
                     .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
-                    Spacer()
+                    Button("Attribute Types") {
+                        attributesDocPage.types()
+                    }
+                    .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
+                    Button("Attributes") {
+                        attributesDocPage.attributes()
+                    }
+                    .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
                 }
                 .padding(
                     EdgeInsets(top: 5, leading: 10, bottom: 5, trailing: 0)
                 )
-                .background(Rectangle().fill(Color.accentColor.opacity(0.3)))
                 WebView(attributesDocPage.page)
+                    .padding(
+                        EdgeInsets(top: 5, leading: 0, bottom: 0, trailing: 0)
+                    )
             }
+            .toolbarBackground(Color.accentColor.opacity(0.3))
         }
         .commandsRemoved()
         .defaultSize(width: 350, height: 500)

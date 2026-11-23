@@ -21,7 +21,6 @@ struct Attribute: Identifiable, Equatable, Hashable {
     let defaultValue: String?
     let simpleType: String
     let enumeration: [String]?
-    let listItemType: String?
 
     init(attribute: ParsedAttribute, value: String) {
         self.id = attribute.id
@@ -30,7 +29,6 @@ struct Attribute: Identifiable, Equatable, Hashable {
         self.defaultValue = attribute.defaultValue
         self.simpleType = attribute.simpleType
         self.enumeration = attribute.enumeration
-        self.listItemType = attribute.listItemType
     }
 
     func hash(into hasher: inout Hasher) {  // Hashable
@@ -53,7 +51,6 @@ final class ParsedAttribute: Comparable {
     var defaultValue: String?  // from attributes.xml
     var simpleType = ""
     var enumeration: [String]?  // option values of enumerated type, true/false for boolean
-    var listItemType: String?
     var doc = ""
 
     // Identify attribute's complexType membership, and whether it has a default value.
@@ -74,7 +71,6 @@ final class ParsedAttribute: Comparable {
         self.name = copy.name
         self.simpleType = copy.simpleType
         self.enumeration = copy.enumeration
-        self.listItemType = copy.listItemType
         self.doc = copy.doc
 
         // for TextField, use defaultValue for field label
@@ -178,12 +174,15 @@ final class ParsedAttributes {
                 }
             </style>
             <html><body id="home">
-                <h1>Overview</h1>
+                <h1 id="overview">Overview</h1>
                     \(delegate.overviewDoc)
-                <h1>Attribute Types</h1>
+                <h1 id="attributetypes">Attribute Types</h1>
             """
         for key in delegate.simpleTypeDoc.keys.sorted() {
-            print(key)
+            // print(key)
+            if delegate.memberTypes[key] != nil {
+                continue // skip documenting type that is a union of existing types
+            }
             if let simpleTypeDoc = delegate.simpleTypeDoc[key],
                 !simpleTypeDoc.isEmpty
             {
@@ -201,20 +200,25 @@ final class ParsedAttributes {
                 documentation += "</ul>"
             }
             documentation += "<code>\(key)</code> is a valid type for<ul>"
-            for attribute in delegate.attributes.filter({ $0.simpleType == key }
-            ) {
-                print("\t\(attribute.name)")
+            for attribute in delegate.attributes.filter({
+                if let memberTypes = delegate.memberTypes[$0.simpleType],
+                    memberTypes.contains(key)
+                {
+                    return true
+                }
+                return $0.simpleType == key
+            }) {
+                // print("\t\(attribute.name)")
                 documentation +=
                     "<li><a href=\"#\(attribute.name)\">\(attribute.name)</a></li>"
             }
             documentation += "</ul>"
         }
 
-        documentation += "<h1>Attributes</h1>"
+        documentation += "<h1 id=\"attributes\">Attributes</h1>"
         var kinds = Array(repeating: [ParsedAttribute](), count: kindMax)
         for attribute in delegate.attributes.sorted() {
             attribute.enumeration = delegate.enumeration[attribute.simpleType]
-            attribute.listItemType = delegate.listItemType[attribute.simpleType]
             documentation += "\n" + attribute.doc
 
             if attribute.graph != nil {
@@ -256,8 +260,9 @@ final class AttributesParser: NSObject, XMLParserDelegate {
     var overviewDoc = ""
     var attributes = [ParsedAttribute]()
     var indices = [String: Int]()
-    var listItemType = [String: String]()
     var enumeration = [String: [String]]()
+    var listItemType = [String: String]()
+    var memberTypes = [String: [String]]()
     var simpleTypeDoc = [String: String]()
 
     // track which XML element within as parsing proceeds
@@ -273,14 +278,22 @@ final class AttributesParser: NSObject, XMLParserDelegate {
             overviewDoc += string
         } else if let name = inAttribute {
             if attributes[indices[name]!].doc.isEmpty {
+                attributes[indices[name]!].doc = "<h2 id=\"\(name)\">\(name) "
                 let type = attributes[indices[name]!].simpleType
                 if simpleTypeDoc[type] == nil {
-                    attributes[indices[name]!].doc =
-                        "<h2 id=\"\(name)\">\(name) <i>\(type)</i></h2>\n"
+                    attributes[indices[name]!].doc += "<i>\(type)</i>"
                 } else {
-                    attributes[indices[name]!].doc =
-                        "<h2 id=\"\(name)\">\(name) <a href=\"#\(type)\"><i>\(type)</i></a></h2>\n"
+                    if let memberTypes = memberTypes[type] {
+                        attributes[indices[name]!].doc += memberTypes.map {
+                            type in
+                            "<a href=\"#\(type)\"><i>\(type)</i></a>"
+                        }.joined(separator: " ")
+                    } else {
+                        attributes[indices[name]!].doc +=
+                            "<a href=\"#\(type)\"><i>\(type)</i></a>"
+                    }
                 }
+                attributes[indices[name]!].doc += "</h2>\n"
             }
             attributes[indices[name]!].doc += string
         } else if let name = inSimpleType {
@@ -307,11 +320,9 @@ final class AttributesParser: NSObject, XMLParserDelegate {
         qualifiedName qName: String?,
         attributes attributeDict: [String: String] = [:]
     ) {
-        //        print("startelement", elementName, attributeDict)
+        // print("startelement", elementName, attributeDict)
         if !elementName.hasPrefix("xsd:") && !inDocumentation {
-            print(
-                "============ non xsd found!================== \(elementName)"
-            )
+            print("=== non xsd found! === \(elementName)")
             return
         }
         switch elementName {
@@ -329,7 +340,6 @@ final class AttributesParser: NSObject, XMLParserDelegate {
             } else if let name = attributeDict["ref"],
                 let index = indices[name]
             {
-                //                print(name)
                 // defaultValue meanings:
                 // - if nil, this attribute is not for this KIND
                 // - if among a complexType(i.e. a KIND), set default to non-nil
@@ -362,6 +372,12 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                     enumeration[inSimpleType!]! += [value]
                 }
             }
+        case "xsd:union":
+            if let value = attributeDict["memberTypes"] {
+                memberTypes[inSimpleType!] = value.split(separator: " ").map {
+                    String($0)
+                }
+            }
         case "xsd:simpleType":
             if let name = attributeDict["name"] {
                 inSimpleType = name  // started simpleType section
@@ -378,8 +394,8 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                 inAnnotation = id  // started special annotation section
                 overviewDoc += "<h2 id=\"\(id)\">\(id)</h2>\n"
             }
-        //        case "xsd:restriction":
-        //        case "xsd:schema":
+        // case "xsd:restriction":
+        // case "xsd:schema":
         default:
             break
         }
@@ -392,7 +408,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
         namespaceURI: String?,
         qualifiedName qName: String?
     ) {
-        //        print("endelement", elementName)
+        // print("endelement", elementName)
         switch elementName {
         case "xsd:attribute":
             inAttribute = nil  // ended attribute name= element
@@ -425,7 +441,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
         foundCharacters string: String
     ) {
         if string.trimmingCharacters(in: .whitespacesAndNewlines).count > 0 {
-            print("Found Unexpected Characters: |\(string)|")
+            // print("Found Unexpected Characters: |\(string)|")
         }
     }
 }

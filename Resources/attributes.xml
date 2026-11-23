@@ -79,6 +79,8 @@
         </xsd:annotation>
 -
         <xsd:list itemType="..." />
+-
+        <xsd:union memberTypes="..." />
 - OR -
         <xsd:restriction base="string">
             <xsd:enumeration value="..." />
@@ -118,7 +120,6 @@
             <xsd:enumeration value="open" />
             <xsd:enumeration value="halfopen" />
             <xsd:enumeration value="vee" />
-            <xsd:enumeration value="" />
         </xsd:restriction>
     </xsd:simpleType>
 
@@ -213,6 +214,19 @@
             </xsd:documentation>
         </xsd:annotation>
         <xsd:list itemType="color" />
+    </xsd:simpleType>
+
+    <xsd:simpleType name="color_colorList">
+        <xsd:annotation>
+            <xsd:documentation>
+            <![CDATA[
+                <p>
+                    Attributes that accept either <a href="#color">color</a> or <a href="#colorList">colorList</a>.
+                </p>
+            ]]>
+            </xsd:documentation>
+        </xsd:annotation>
+        <xsd:union memberTypes="color colorList" />
     </xsd:simpleType>
 
     <xsd:simpleType name="dirType">
@@ -328,7 +342,7 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                Layout engine
+                    Layout engine
                 </p>
             ]]>
             </xsd:documentation>
@@ -516,6 +530,19 @@
             </xsd:documentation>
         </xsd:annotation>
         <xsd:list itemType="point" />
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="point_pointList">
+        <xsd:annotation>
+            <xsd:documentation>
+            <![CDATA[
+                <p>
+                    Attributes that accept either <a href="#point">point</a> or <a href="#pointList">pointList</a>.
+                </p>
+            ]]>
+            </xsd:documentation>
+        </xsd:annotation>
+        <xsd:union memberTypes="point pointList" />
     </xsd:simpleType>
 
     <xsd:simpleType name="portPos">
@@ -1036,7 +1063,7 @@
         </xsd:annotation>
     </xsd:attribute>
 
-    <xsd:attribute name="bgcolor" type="color">
+    <xsd:attribute name="bgcolor" type="color_colorList">
         <xsd:annotation>
             <xsd:documentation>
             <![CDATA[
@@ -1106,7 +1133,7 @@
         </xsd:annotation>
     </xsd:attribute>
 
-    <xsd:attribute name="color" type="colorList" default="black">
+    <xsd:attribute name="color" type="color_colorList" default="black">
         <xsd:annotation>
             <xsd:documentation>
             <![CDATA[
