@@ -103,6 +103,14 @@ extension FocusedValues {
                     .padding(
                         EdgeInsets(top: 5, leading: 0, bottom: 0, trailing: 0)
                     )
+                    .onChange(of: attributesDocPage.page.url) {
+                        if let url = attributesDocPage.page.url,
+                            !url.absoluteString.hasPrefix("about:blank")
+                        {
+                            NSWorkspace.shared.open(url)
+                            attributesDocPage.page.stopLoading()
+                        }
+                    }
             }
             .toolbarBackground(Color.accentColor.opacity(0.3))
         }

@@ -188,10 +188,10 @@ final class ParsedAttributes {
             {
                 documentation += simpleTypeDoc
             }
-            if let listItemType = delegate.listItemType[key] {
-                documentation +=
-                    "<p>A list of <a href=\"#\(listItemType)\">\(listItemType)</a> values.</p>"
-            }
+//            if let listItemType = delegate.listItemType[key] {
+//                documentation +=
+//                    "<p>A list of <a href=\"#\(listItemType)\">\(listItemType)</a> values.</p>"
+//            }
             for attribute in delegate.enumeration.filter({ $0.0 == key }) {
                 documentation += "Valid values for <code>\(key)</code> are<ul>"
                 for type in attribute.value {
@@ -261,7 +261,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
     var attributes = [ParsedAttribute]()
     var indices = [String: Int]()
     var enumeration = [String: [String]]()
-    var listItemType = [String: String]()
+//    var listItemType = [String: String]()
     var memberTypes = [String: [String]]()
     var simpleTypeDoc = [String: String]()
 
@@ -298,7 +298,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
             attributes[indices[name]!].doc += string
         } else if let name = inSimpleType {
             if simpleTypeDoc[name] == nil {
-                simpleTypeDoc[name] = "<h2 id=\"\(name)\">\(name)</h2>\n"
+                simpleTypeDoc[name] = "<a id=\"\(name)\" href=\"https://graphviz.org/docs/attr-types/\(name)/\"><h2>\(name)</h2></a>\n"
             }
             simpleTypeDoc[name]! += string
         }
@@ -360,10 +360,10 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                     break
                 }
             }
-        case "xsd:list":
-            if let value = attributeDict["itemType"] {
-                listItemType[inSimpleType!] = value
-            }
+//        case "xsd:list":
+//            if let value = attributeDict["itemType"] {
+//                listItemType[inSimpleType!] = value
+//            }
         case "xsd:enumeration":
             if let value = attributeDict["value"] {
                 if enumeration[inSimpleType!] == nil {

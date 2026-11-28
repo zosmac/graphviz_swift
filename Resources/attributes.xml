@@ -143,6 +143,9 @@
         <xsd:annotation>
             <xsd:documentation>
             <![CDATA[
+                <p>
+                    Types for <a href="#clusterrank">clusterrank</a>
+                </p>
             ]]>
             </xsd:documentation>
         </xsd:annotation>
@@ -158,7 +161,7 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Colors can be specified using one of five formats
+                    Colors can be specified using one of five formats:
                 </p>
                 <p>
                     <table><tbody>
@@ -208,7 +211,13 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    A colon-separated list of (optionally weighted) color values, forming a linear gradient.
+                    List of (optionally weighted) color values, forming a linear gradient
+                </p>
+                <p>
+                    A colon-separated list of weighted color values: <i>WC(:WC)*</i> where each <i>WC</i> has the form <i>C(;F)?</i> with <i>C</i> a <a href="#color">color</a> value and the optional <i>F</i> a floating-point number, 0 ≤ <i>F</i> ≤ 1. The sum of the floating-point numbers in a colorList must sum to at most 1.
+                </p>
+                <p>
+                    <b>NOTE:</b> Gradient fills, described below, are currently only available via *CAIRO or SVG rendering.
                 </p>
             ]]>
             </xsd:documentation>
@@ -234,6 +243,9 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
+                    Edge arrow direction type
+                </p>
+                <p>
                     For undirected edges <code>T -- H;</code>, one of the nodes, usually the righthand one, is treated as the head for the purpose of interpreting <code>forward</code> and <code>back</code>.
                 </p>
             ]]>
@@ -252,7 +264,7 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Decimal number
+                    Double precision floating point number
                 </p>
             ]]>
             </xsd:documentation>
@@ -265,6 +277,9 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
+                    List of <a href="#double">doubles</a>
+                </p>
+                <p>
                     A colon-separated list of <a href="#double">doubles</a>: <code>%f(:%f)*</code> where each %f is a double.
                 </p>
             ]]>
@@ -273,15 +288,34 @@
         <xsd:list itemType="double" />
     </xsd:simpleType>
 
+    <xsd:simpleType name="double_doubleList">
+        <xsd:annotation>
+            <xsd:documentation>
+            <![CDATA[
+                <p>
+                    Attributes that accept either <a href="#double">double</a> or <a href="#doubleList">doubleList</a>.
+                </p>
+            ]]>
+            </xsd:documentation>
+        </xsd:annotation>
+        <xsd:union memberTypes="double doubleList" />
+    </xsd:simpleType>
+
     <xsd:simpleType name="escString">
         <xsd:annotation>
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    A <a href="#string">string</a> allowing backslashed escape sequences which are replaced according to the context. For node attributes, the substring <code>\N</code> is replaced by the name of the node, and the substring <code>\G</code> by the name of the graph. For graph or cluster attributes, the substring <code>\G</code> is replaced by the name of the graph or cluster. For edge attributes, the substring <code>\E</code> is replaced by the name of the edge, the substring <code>\G</code> is replaced by the name of the graph or cluster, and the substrings <code>\T</code> and <code>\H</code> by the names of  the tail and head nodes, respectively. The name of an edge is the string formed from the name of the tail node, the appropriate edge operator (<code>--</code> or <code>-></code>) and the name of the head node.
+                    String with backslashed escape sequences
+                </p>
+                <p>
+                    A <a href="#string">string</a> allowing backslashed escape sequences which are replaced according to the context. For node attributes, the substring <code>\N</code> is replaced by the name of the node, and the substring <code>\G</code> by the name of the graph. For graph or cluster attributes, the substring <code>\G</code> is replaced by the name of the graph or cluster. For edge attributes, the substring <code>\E</code> is replaced by the name of the edge, the substring <code>\G</code> is replaced by the name of the graph or cluster, and the substrings <code>\T</code> and <code>\H</code> by the names of  the tail and head nodes, respectively. The name of an edge is the string formed from the name of the tail node, the appropriate edge operator (<code>--</code> or <code>-></code>) and the name of the head node. In all cases, the substring <code>\L</code> is replaced by the object's label attribute.
                 </p>
                 <p>
                     In addition, if the associated attribute is <a href="#label">label</a>, <a href="#headlabel">headlabel</a> or <a href="#taillabel">taillabel</a>, the escape sequences <code>\n</code>, <code>\l</code> and <code>\r</code> divide the label into lines, centered, left-justified, and right-justified, respectively.
+                </p>
+                <p>
+                    Obviously, one can use <code>\\</code> to get a single backslash. A backslash appearing before any character not listed above is ignored.
                 </p>
             ]]>
             </xsd:documentation>
@@ -323,34 +357,18 @@
                     A list of layers defined by the <a href="#layers">layers</a> attribute
                 </p>
                 <p>
-                    It consists of a list of layer intervals separated by any collection of characters from the <code>layerlistsep</code> attribute. Each layer interval is specified as either a layerId or a layerId<b>S</b>layerId, where layerId = "all", an integer, or a layer name. (An integer i corresponds to layer i, layers being numbered from 1.)
+                    It consists of a list of layer intervals separated by any collection of characters from the <a href="#layerlistsep">layerlistsep</a> attribute. Each layer interval is specified as either a layerId or a layerId<b>S</b>layerId, where layerId = "all", a decimal integer, or a <a href="#layer">layer</a> name. (An integer i corresponds to layer i, layers being numbered from 1.)
                 </p>
                 <p>
                     The string <b>S</b> consists of 1 or more separator characters specified by the <a href="#layersep">layersep</a> attribute.
                 </p>
                 <p>
-                    Thus, assuming the default values for <a href="#layersep">layersep</a> and <a href="#layerlistsep">layerlistsep</a>, if <a href="#layers">layers</a><code>="a:b:c:d:e:f:g:h"</code>, the layerRange string <a href="#layers">layers</a><code>="a:b,d,f:all"</code> would denote the layers a b d f g h.
+                    Thus, assuming the default values for <a href="#layersep">layersep</a> and <a href="#layerlistsep">layerlistsep</a>, if <code>layers="a:b:c:d:e:f:g:h"</code>, the layerRange string <code>layers="a:b,d,f:all"</code> would denote the layers a b d f g h.
                 </p>
             ]]>
             </xsd:documentation>
         </xsd:annotation>
         <xsd:list itemType="layers" />
-    </xsd:simpleType>
-
-    <xsd:simpleType name="layoutEngine">
-        <xsd:annotation>
-            <xsd:documentation>
-            <![CDATA[
-                <p>
-                    Layout engine
-                </p>
-            ]]>
-            </xsd:documentation>
-        </xsd:annotation>
-        <xsd:restriction base="string">
-            <!-- <xsd:enumeration value="..." /> -->
-        </xsd:restriction>
--
     </xsd:simpleType>
 
     <xsd:simpleType name="lblString">
@@ -369,59 +387,21 @@
         <xsd:restriction base="string" />
     </xsd:simpleType>
 
-    <xsd:simpleType name="modeType">
-        <xsd:annotation>
-            <xsd:documentation>
-            <![CDATA[
-                <p>
-                    Mode type for <code>neato</code>
-                </p>
-            ]]>
-            </xsd:documentation>
-        </xsd:annotation>
-        <xsd:restriction base="string">
-            <xsd:enumeration value="major" />
-            <xsd:enumeration value="KK" />
-            <xsd:enumeration value="sgd" />
-            <xsd:enumeration value="heir" />
-            <xsd:enumeration value="ipsep" />
-        </xsd:restriction>
-    </xsd:simpleType>
-
     <xsd:simpleType name="outputMode">
         <xsd:annotation>
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    These specify the order in which nodes and edges are drawn in output.
+                    The order in which nodes and edges are drawn in output.
                 </p>
                 <p>
-                    <table><tbody>
-                        <tr>
-                            <td>
-                                <code>breadthfirst</code>
-                            </td>
-                            <td>
-                                Avoid edge-node overlap.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <code>nodesfirst</code>
-                            </td>
-                            <td>
-                                Draw nodes before edges.
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <code>edgesfirst</code>
-                            </td>
-                            <td>
-                                Draw edges before nodes.
-                            </td>
-                        </tr>
-                    </tbody></table>
+                    The default <code>"breadthfirst"</code> is the simplest, but when the graph layout does not avoid edge-node overlap, this mode will sometimes have edges drawn over nodes and sometimes on top of nodes.
+                </p>
+                <p>
+                    If the mode <code>"nodesfirst"</code> is chosen, all nodes are drawn first, followed by the edges. This guarantees an edge-node overlap will not be mistaken for an edge ending at a node.
+                </p>
+                <p>
+                    On the other hand, usually for aesthetic reasons, it may be desirable that all edges appear beneath nodes, even if the resulting drawing is ambiguous. This can be achieved by choosing <code>"edgesfirst"</code>.
                 </p>
             ]]>
             </xsd:documentation>
@@ -433,45 +413,33 @@
         </xsd:restriction>
     </xsd:simpleType>
 
-    <xsd:simpleType name="overlapTechnique">
-        <xsd:annotation>
-            <xsd:documentation>
-            <![CDATA[
-                <p>
-                    Node overlap removal technique
-                </p>
-            ]]>
-            </xsd:documentation>
-        </xsd:annotation>
-        <xsd:restriction base="string">
-            <xsd:enumeration value="true" />
-            <xsd:enumeration value="scale" />
-            <xsd:enumeration value="false" />
-            <xsd:enumeration value="prism" />
-            <xsd:enumeration value="prism0" />
-            <xsd:enumeration value="9:prism" />
-            <xsd:enumeration value="voronoi" />
-            <xsd:enumeration value="scalexy" />
-            <xsd:enumeration value="compress" />
-            <xsd:enumeration value="vspc" />
-        </xsd:restriction>
-    </xsd:simpleType>
-
     <xsd:simpleType name="packMode">
         <xsd:annotation>
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    These specify the granularity of packing connected components when the <a href="#pack">pack</a> attribute is true. A value of <code>node</code> causes packing at the node and edge label, with no overlapping of these objects. This produces a layout with the least area, but it also allows interleaving, where a node of one component may lie between two nodes in another component. A value of <code>graph</code> does a packing using the bounding box of the component. Thus, there will be a rectangular region around a component free of elements of any other component. A value of <code>clust</code> guarantees that top-level clusters are kept intact. What effect a value has also depends on the layout algorithm. For example, neato does not support clusters, so a value of <code>clust</code> will have the same effect as the default <code>node</code> value.
+                    How closely to pack together graph components
+                </p>
+                <p>
+                    The modes <code>"node"</code>, <code>"cluster"</code> or <code>"graph"</code> specify that the components should be packed together tightly, using the specified granularity. A value of <code>"node"</code> causes packing at the node and edge level, with no overlapping of these objects. This produces a layout with the least area, but it also allows interleaving, where a node of one component may lie between two nodes in another component. A value of <code>"graph"</code> does a packing using the bounding box of the component. Thus, there will be a rectangular region around a component free of elements of any other component. A value of <code>"cluster"</code> guarantees that top-level clusters are kept intact. What effect a value has also depends on the layout algorithm. For example, <code>neato</code> does not support clusters, so a value of <code>"cluster"</code> will have the same effect as the default <code>"node"</code> value.
+                </p>
+                <p>
+                    The mode <code>"array(_flag)?(%d)?"</code> indicates that the components should be packed at the graph level into an array of graphs. By default, the components are in row-major order, with the number of columns roughly the square root of the number of components. If the optional flags contains <code>'c'</code>, then column-major order is used. Finally, if the optional integer suffix is used, this specifies the number of columns for row-major or the number of rows for column-major. Thus, the mode <code>"array_c4"</code> indicates array packing, with 4 rows, starting in the upper left and going down the first column, then down the second column, etc., until all components are used.
+                </p>
+                <p>
+                    If a graph is smaller than the array cell it occupies, it is centered by default. The optional flags may contain <code>'t', 'b', 'l', or 'r',</code> indicating that the graphs should be aligned along the top, bottom, left or right, respectively.
+                </p>
+                <p>
+                    By default, the insertion order is determined by sorting the graphs by size, largest to smallest. If the optional flags contains <code>'u'</code>, this causes the insertion order of elements in the array to be determined by user-supplied values. Each component can specify its sort value by a non-negative integer using the <a href="#sortv">sortv</a> attribute. Components are inserted in order, starting with the one with the smallest sort value. If no sort value is specified, zero is used. The <code>'i'</code> flag indicates that no sorting is done, with the graphs inserted in input order.
                 </p>
             ]]>
             </xsd:documentation>
         </xsd:annotation>
         <xsd:restriction base="string">
             <xsd:enumeration value="node" />
-            <xsd:enumeration value="clust" />
+            <xsd:enumeration value="cluster" />
             <xsd:enumeration value="graph" />
-            <xsd:enumeration value="array_i" />
+            <xsd:enumeration value="array(_flags)?(%d)?" />
         </xsd:restriction>
     </xsd:simpleType>
 
@@ -550,50 +518,21 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Port Position: where on nodes that edges should be aimed
+                    Port Position: where on a node that an edge should be aimed
                 </p>
                 <p>
-                    Modifies edge placement to aim for the corresponding compass point on nodes. The default compass point <code>center</code> specifies the center of the node.
+                    <code>portPos</code> has the form <code>portname(:compass_point)?</code> or <code>compass_point</code>. If the first form is used, the corresponding node must either have record shape with one of its fields having the given <code>portname</code>, or have an HTML-like label, one of whose components has a <code>PORT</code> attribute set to <code>portname</code>.
+
                 </p>
                 <p>
-                    <table><tbody>
-                        <tr>
-                            <td><code>center</code></td>
-                            <td>Center</td>
-                        </tr>
-                        <tr>
-                            <td><code>n</code></td>
-                            <td>North</td>
-                        </tr>
-                        <tr>
-                            <td><code>ne</code></td>
-                            <td>Northeast</td>
-                        </tr>
-                        <tr>
-                            <td><code>e</code></td>
-                            <td>East</td>
-                        </tr>
-                        <tr>
-                            <td><code>se</code></td>
-                            <td>Southeast</td>
-                        </tr>
-                        <tr>
-                            <td><code>s</code></td>
-                            <td>South</td>
-                        </tr>
-                        <tr>
-                            <td><code>sw</code></td>
-                            <td>Southwest</td>
-                        </tr>
-                        <tr>
-                            <td><code>w</code></td>
-                            <td>West</td>
-                        </tr>
-                        <tr>
-                            <td><code>nw</code></td>
-                            <td>Northwest</td>
-                        </tr>
-                    </tbody></table>
+                    If a compass point is used, it must have the form <code>"n","ne","e","se","s","sw","w","nw","c","_"</code>. This modifies the edge placement to aim for the corresponding compass point on the port or, in the second form where no <code>portname</code> is supplied, on the node itself. The compass point <code>"c"</code> specifies the center of the node or port. The compass point <code>"_"</code> specifies that an appropriate side of the port adjacent to the exterior of the node should be used, if such exists. Otherwise, the center is used. If no compass point is used with a portname, the default value is <code>"_"</code>.
+
+                </p>
+                <p>
+                    This attribute can be attached to an edge using the <a href="#headport">headport</a> and <a href="#tailport">tailport</a> attributes, or as part of the edge description.
+                </p>
+                <p>
+                    Note that it is legal to have a portname the same as one of the compass points. In this case, this reference will be resolved to the port. Thus, if node <code>A</code> has a port <code>w</code>, then <code>headport=w</code> will refer to the port and not the compass point. At present, in this case, there is no way to specify that the compass point should be used.
                 </p>
             ]]>
             </xsd:documentation>
@@ -619,7 +558,7 @@
                     Quadtree scheme
                 </p>
                 <p>
-                    Using <code>fast</code> gives about a 2-4 times overall speedup compared with <code>normal</code>, though layout quality can suffer a little.
+                    Using <code>"fast"</code> gives about a 2-4 times overall speedup compared with <code>"normal"</code>, though layout quality can suffer a little.
                 </p>
             ]]>
             </xsd:documentation>
@@ -636,43 +575,10 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Corresponding to directed graphs drawn from from top to bottom, from left to right, from bottom to top, and from right to left, respectively.
+                    Direction to draw directed graphs (one rank at a time)
                 </p>
                 <p>
-                    <table><tbody>
-                        <tr>
-                            <td>
-                                <code>TB</code>
-                            </td>
-                            <td>
-                                top to bottom
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <code>LR</code>
-                            </td>
-                            <td>
-                                left to right
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <code>BT</code>
-                            </td>
-                            <td>
-                                bottom to top
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <code>RL</code>
-                            </td>
-                            <td>
-                                right to left
-                            </td>
-                        </tr>
-                    </tbody></table>
+                    Corresponding to directed graphs drawn from top to bottom, from left to right, from bottom to top, and from right to left, respectively.
                 </p>
             ]]>
             </xsd:documentation>
@@ -692,34 +598,6 @@
                 <p>
                     Rank constraints on the nodes in a subgraph
                 </p>
-                <p>
-                <table><tbody>
-                    <tr>
-                        <td><code>#%2x%2x%2x</code></td>
-                        <td>Red-Green-Blue (RGB)</td>
-                    </tr>
-                    <tr>
-                        <td><code>#%1x%1x%1x</code></td>
-                        <td>Shorthand Red-Green-Blue (RGB)</td>
-                    </tr>
-                    <tr>
-                        <td><code>#%2x%2x%2x%2x</code></td>
-                        <td>Red-Green-Blue-Alpha (RGBA)</td>
-                    </tr>
-                    <tr>
-                        <td><code>H[,&#160;]+S[,&#160;]+V</code></td>
-                        <td>Hue-Saturation-Value (HSV) 0.0 &lt;= H,S,V &lt;= 1.0</td>
-                    </tr>
-                    <tr>
-                        <td><code>H[,&#160;]+S[,&#160;]+V[,&#160;]A</code></td>
-                        <td>Hue-Saturation-Value-Alpha (HSVA) 0.0 &lt;= H,S,V,A &lt;= 1.0</td>
-                    </tr>
-                    <tr>
-                        <td>string</td>
-                        <td><a href="https://www.graphviz.org/doc/info/colors.html">color name</a></td>
-                    </tr>
-                </tbody></table>
-                </p>
             ]]>
             </xsd:documentation>
         </xsd:annotation>
@@ -732,32 +610,15 @@
         </xsd:restriction>
     </xsd:simpleType>
 
-    <xsd:simpleType name="ratioType">
-        <xsd:annotation>
-            <xsd:documentation>
-            <![CDATA[
-                <p>
-                    Aspect ratio for the drawing
-                </p>
-            ]]>
-            </xsd:documentation>
-        </xsd:annotation>
-        <xsd:restriction base="string">
-            <xsd:enumeration value="fill" />
-            <xsd:enumeration value="compress" />
-            <xsd:enumeration value="expand" />
-            <xsd:enumeration value="auto" />
-            <xsd:enumeration value="1.33" />
-            <xsd:enumeration value="0.75" />
-        </xsd:restriction>
-    </xsd:simpleType>
-
     <xsd:simpleType name="rect">
         <xsd:annotation>
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    A geometric rectangle in space, defined by two <a href="#point">points</a> <code>%f,%f,%f,%f</code>
+                    A geometric rectangle in space, defined by two <a href="#point">points</a>
+                </p>
+                <p>
+                    <code>%f,%f,%f,%f</code>
                 </p>
                 <p>
                     The rectangle <code>llx,lly,urx,ury</code> gives the coordinates, in points, of the lower-left corner (<code>llx,lly</code>) and the upper-right corner (<code>urx,ury</code>).
@@ -776,7 +637,7 @@
                     The polygon-based shape of a node.
                 </p>
                 <p>
-                    The record-based shape has largely been superseded and greatly generalized by HTML-like labels. That is, instead of using shape=record, consider using shape=none and an HTML-like label.
+                    Specifying shapes has been greatly generalized by HTML-like labels. That is, instead of using shape=<i>polygon</i>, consider using shape=none and an HTML-like label.
                 </p>
             ]]>
             </xsd:documentation>
@@ -846,7 +707,7 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Values are
+                    Type for <a href="#smoothing">smoothing</a>
                 </p>
             ]]>
             </xsd:documentation>
@@ -902,30 +763,24 @@
                     How to initially layout nodes
                 </p>
                 <p>
-                    Syntax <code>(style)?(seed)?</code>. If <code>style</code> is present, it must be one of the strings
-                    <table><tbody>
-                        <tr>
-                            <td><code>regular</code></td>
-                            <td>place nodes regularly about a circle</td>
-                        </tr>
-                        <tr>
-                            <td><code>self</code></td>
-                            <td>run an abbreviated version of neato to obtain the initial layout</td>
-                        </tr>
-                        <tr>
-                            <td><code>random</code></td>
-                            <td>place nodes randomly in a unit square</td>
-                        </tr>
-                    </tbody></table>
+                    Syntax <code>(style)?(seed)?</code>.
+                </p>
+                <p>
+                    If <code>style</code> is present, it must be one of the strings:
+                    <ul>
+                        <li><code>"regular"</code>: place nodes regularly about a circle</li>
+                        <li><code>"self"</code>: run an abbreviated version of <code>neato</code> to obtain the initial layout</li>
+                        <li><code>"random"</code>: place nodes randomly in a unit square.</li>
+                    </ul>
                 </p>
                 <p>
                     If <code>seed</code> is present, it specifies a seed for the random number generator. If seed is a positive number, this is used as the seed. If it is anything else, the current time, and possibly the process id, is used to pick a seed, thereby making the choice more random. In this case, the seed value is stored in the graph.
                 </p>
                 <p>
-                    If the value is just <code>random</code>, a time-based seed is chosen.
+                    If the value is just <code>"random"</code>, a time-based seed is chosen.
                 </p>
                 <p>
-                    Note that input positions, specified by a node's <a href="#pos">pos</a> attribute, are only used when the style is <code>random</code>.
+                    Note that input positions, specified by a node's <a href="#pos">pos</a> attribute, are only used when the style is <code>"random"</code>.
                 </p>
             ]]>
             </xsd:documentation>
@@ -953,11 +808,63 @@
         <xsd:restriction base="string" />
     </xsd:simpleType>
 
-    <!--
-    style
-    viewPort
-    -->
+    <xsd:simpleType name="style">
+        <xsd:annotation>
+            <xsd:documentation>
+            <![CDATA[
+                <p>
+                    Style to apply to components of the graph
+                </p>
+            ]]>
+            </xsd:documentation>
+        </xsd:annotation>
+        <xsd:restriction base="string">
+            <xsd:enumeration value="dashed" />
+            <xsd:enumeration value="dotted" />
+            <xsd:enumeration value="solid" />
+            <xsd:enumeration value="invis" />
+            <xsd:enumeration value="bold" />
+            <xsd:enumeration value="tapered" />
+            <xsd:enumeration value="filled" />
+            <xsd:enumeration value="striped" />
+            <xsd:enumeration value="wedged" />
+            <xsd:enumeration value="diagonals" />
+            <xsd:enumeration value="rounded" />
+            <xsd:enumeration value="radial" />
+        </xsd:restriction>
+    </xsd:simpleType>
 
+    <xsd:simpleType name="viewPort">
+        <xsd:annotation>
+            <xsd:documentation>
+            <![CDATA[
+                <p>
+                    Clipping window on final drawing
+                </p>
+                <p>
+                    Format: <code>"%lf,%lf,%lf,%lf,%lf"</code> or <code>"%lf,%lf,%lf,'%s'"</code>
+                </p>
+                <p>
+                    The viewPort <code>W,H,Z,x,y</code> or <code>W,H,Z,N</code> specifies a viewport for the final image. The pair <code>(W,H)</code> gives the dimensions (width and height) of the final image, in <a href="#points">points</a>.
+                </p>
+                <p>
+                    The optional <code>Z</code> is the zoom factor, i.e., the image in the original layout will be <code>W/Z</code> by <code>H/Z</code> points in size. By default, <code>Z</code> is 1.
+                </p>
+                <p>
+                    The optional last part is either a pair <code>(x,y)</code> giving a position in the original layout of the graph, in <a href="#points">points</a>, of the center of the viewport, or the name <code>N</code> of a node whose center should used as the focus.
+                </p>
+                <p>
+                    By default, the focus is the center of the graph bounding box, i.e., <code>(bbx/2,bby/2)</code>, where <code>"bbx,bby"</code> is the value of   the bounding box attribute <a href="#bb">bb</a>.
+                </p>
+                <p>
+                    Sample values: <code>50,50,.5,'2.8 BSD'</code> or <code>100,100,2,450,300</code>. The first will take the 100x100 point square centered on the node <code>2.8 BSD</code> and scale it down by 0.5, yielding a 50x50 point final image.
+                </p>
+            ]]>
+            </xsd:documentation>
+        </xsd:annotation>
+
+
+                    
     <!--  ATTRIBUTES -->
 
     <!-- xsd:attribute template
@@ -1068,10 +975,19 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    When attached to the root graph, this color is used as the background for entire canvas. When a cluster attribute, it is used as the initial background for the cluster. If a cluster has a filled <a href="#style">style</a>, the cluster's <a href="#fillcolor">fillcolor</a> will overlay the background color.
+                    When attached to the root graph, this color is used as the background for entire canvas.
                 </p>
                 <p>
-                    If no background color is specified for the root graph, no graphics operation are performed on the background. This works fine for PostScript but for bitmap output, all bits are initialized to something. This means that when the bitmap output is included in some other document, all of the bits within the bitmap's bounding box will be set, overwriting whatever color or graphics where already on the page. If this effect is not desired, and you only want to set bits explicitly assigned in drawing the graph, set <a href="#bgcolor">bgcolor</a><code>=transparent</code>.
+                    When a cluster attribute, it is used as the initial background for the cluster. If a cluster has a filled <a href="#style">style</a>, the cluster's <a href="#fillcolor">fillcolor</a> will overlay the background color.
+                </p>
+                <p>
+                If the value is a <a href="#colorList">colorList</a>, a gradient fill is used. By default, this is a linear fill; setting <code><a href="#style">style</a>=radial</code> will cause a radial fill. Only two colors are used. If the second color (after a colon) is missing, the default color is used for it. See also the a href="#gradientangle">gradientangle</a> attribute for setting the gradient angle.
+                </p>
+                <p>
+                    For certain output formats, such as PostScript, no fill is done for the root graph unless <code>bgcolor</code> is explicitly set.
+                </p>
+                <p>
+                    For bitmap formats, however, the bits need to be initialized to something, so the canvas is filled with white by default. This means that if the bitmap output is included in some other document, all of the bits within the bitmap's bounding box will be set, overwriting whatever color or graphics were already on the page. If this effect is not desired, and you only want to set bits explicitly assigned in drawing the graph, set <code><a href="#bgcolor">bgcolor</a>=transparent</code>.
                 </p>
             ]]>
             </xsd:documentation>
@@ -1083,7 +999,10 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    If true, the drawing is centered in the output canvas.
+                    Whether to center the drawing in the output canvas
+                </p>
+                <p>
+                    Can be <code>true</code> or <code>false</code>.
                 </p>
             ]]>
             </xsd:documentation>
@@ -1095,7 +1014,22 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Specifies the character encoding used when interpreting string input as a text label. The default value is <code>UTF-8</code>. The other legal value is <code>iso-8859-1</code> or, equivalently, <code>Latin1</code>. The <a href="#charset">charset</a> attribute is case-insensitive. Note that if the character encoding used in the input does not match the <a href="#charset">charset</a> value, the resulting output may be very strange.
+                    Character encoding used when interpreting string input as a text label.
+                </p>
+                <p>
+                    The default value is <code>"UTF-8"</code>. The other legal values are:
+                    <ul>
+                        <li><code>"utf-8" / "utf8"</code> (default value)</li>
+                        <li><code>"iso-8859-1" / "ISO_8859-1" / "ISO8859-1" / "ISO-IR-100" / "Latin1" / "l1" / "latin-1"</code></li>
+                        <li><code>"big-5" / "big5"</code>: the Big-5 Chinese encoding</li>
+                    </ul>
+                    The <code>charset</code> attribute is case-insensitive.
+                </p>
+                <p>
+                    Note that if the character encoding used in the input does not match the <code>charset</code> value, the resulting output may be very strange.
+                </p>
+                <p>
+                    It is not possible to use HTML-like labels in combination with Big-5 encoding.
                 </p>
             ]]>
             </xsd:documentation>
@@ -1112,14 +1046,31 @@
                 <p>
                     Combine with <a href="#stylesheet">stylesheet</a> for styling SVG output using CSS classnames.
                 </p>
+                <p>
+                    Multiple space-separated classes are supported.
+                </p>
             ]]>
             </xsd:documentation>
         </xsd:annotation>
     </xsd:attribute>
 
-    <!--
-    cluster
-    -->
+    <xsd:attribute name="cluster" type="bool" default="false">
+        <xsd:annotation>
+            <xsd:documentation>
+            <![CDATA[
+                <p>
+                    Whether the subgraph is a cluster
+                </p>
+                <p>
+                    Subgraph clusters are rendered differently, e.g. <code>dot</code> renders a box around subgraph clusters, but doesn't draw a box around non-subgraph clusters.
+                </p>
+                <p>
+                    The <code>cluster</code> attribute is also used by the <code>cluster</code> binary to pass information it has computed to <code>gvmap</code> later consuming its generated graph.
+                </p>
+            ]]>
+            </xsd:documentation>
+        </xsd:annotation>
+    </xsd:attribute>
 
     <xsd:attribute name="clusterrank" type="clusterMode" default="local" gv:layouts="dot">
         <xsd:annotation>
@@ -1380,15 +1331,27 @@
         </xsd:annotation>
     </xsd:attribute>
 
-    <xsd:attribute name="fillcolor" type="color">
+    <xsd:attribute name="fillcolor" type="color_colorList">
         <xsd:annotation>
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Color used to fill the background of a node or cluster assuming <a href="#style">style</a<code>filled</code>. If <a href="#fillcolor">fillcolor</a> is not defined, <a href="#color">color</a> is used. (For clusters, if <a href="#color">color</a> is not defined, <a href="#bgcolor">bgcolor</a> is used.) If this is not defined, the default is used, except for <a href="#shape">shape</a><code>=point</code> or when the output format is MIF, which use black by default.
+                    Color used to fill the background of a node or cluster
                 </p>
                 <p>
-                    Note that a cluster inherits the root graph's attributes if defined. Thus, if the root graph has defined a <a href="#fillcolor">fillcolor</a>, this will override a <a href="#color">color</a> or <a href="#bgcolor">bgcolor</a> attribute set for the cluster.
+                    Assuming <code><a href="#style">style</a>=filled</code>, or a filled <a href="#arrowhead">arrowhead</a>.
+                </p>
+                <p>
+                    If <code>fillcolor</code> is not defined, <a href="#color">color</a> is used. (For clusters, if <code>color</code> is not defined, <a href="#bgcolor">bgcolor</a> is used.) If this is not defined, the default is used, except for <code><a href="#shape">shape</a>=point</code> or when the output format is <code>MIF</code>, which use black by default.
+                </p>
+                <p>
+                    If the value is a <a href="colorList">colorList</a>, a gradient fill is used. By default, this is a linear fill; setting <code><a href="#style">style</a>=radial</code> will cause a radial fill. At present, only two colors are used. If the second color (after a colon) is missing, the default color is used for it.
+                </p>
+                <p>
+                    See also the <a href="#gradientangle>gradientangle</a> attribute for setting the gradient angle.
+                </p>
+                <p>
+                    Note that a cluster inherits the root graph's attributes if defined. Thus, if the root graph has defined a <code>fillcolor</code>, this will override a <a href="#color">color</a> or <a href="#bgcolor">bgcolor</a> attribute set for the cluster.
                 </p>
             ]]>
             </xsd:documentation>
@@ -2463,7 +2426,7 @@
         </xsd:annotation>
     </xsd:attribute>
 
-    <xsd:attribute name="ranksep" type="doubleList" default="0.5" gv:layouts="dot twopi">
+    <xsd:attribute name="ranksep" type="double_doubleList" default="0.5" gv:layouts="dot twopi">
         <xsd:annotation>
             <xsd:documentation>
             <![CDATA[
@@ -2682,28 +2645,6 @@
         </xsd:annotation>
     </xsd:attribute>
 
-    <xsd:attribute name="shapefile" type="string">
-        <xsd:annotation>
-            <xsd:documentation>
-            <![CDATA[
-                <p>
-                    (Deprecated)
-                </p>
-                <p>
-                </p>
-                Sets the node's <a href="#shape">shape</a><code>=box</code>. The image in the shapefile must be rectangular. The image formats supported as well as the precise semantics of how the file is used depends on the <a href="https://www.graphviz.org/docs/outputs/">output format</a>. For further details, see <a href="https://www.graphviz.org/faq/#ext_image">External PostScript files</a>.
-                </p>
-                <p>
-                    There is one exception to this usage. If <a href="#shape">shape</a><code>=epsf</code>, <a href="#shapefile">shapefile</a> gives a filename containing a definition of the node in PostScript. The graphics defined must contain all of the node content, including any desired boundaries. For further details, see <a href="https://www.graphviz.org/faq/#ext_ps_file">External PostScript files</a>.
-                </p>
-                <p>
-                    Only paths to local resources are supported. If you want to use a URL to a remote resource, see the <a href="https://gitlab.com/graphviz/graphviz/-/blob/main/contrib/dot_url_resolve.py">dot_url_resolve.py</a> script.
-                </p>
-            ]]>
-            </xsd:documentation>
-        </xsd:annotation>
-    </xsd:attribute>
-
     <xsd:attribute name="showboxes" type="int">
         <xsd:annotation>
             <xsd:documentation>
@@ -2804,7 +2745,16 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Set style for node or edge. For cluster subgraph, if "filled", the cluster box's background is filled.
+                    Set style information for components of the graph
+                </p>
+                <p>
+                    For cluster subgraphs, if <code>style="filled"</code>, the cluster box's background is filled.
+                </p>
+                <p>
+                    If the default style attribute has been set for a component, an individual component can use <code>style=""</code> to revert to the normal default.
+                </p>
+                <p>
+                    Of course, the component can also explicitly set its <code>style</code> attribute to the desired value.
                 </p>
             ]]>
             </xsd:documentation>
