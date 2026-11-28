@@ -188,10 +188,6 @@ final class ParsedAttributes {
             {
                 documentation += simpleTypeDoc
             }
-//            if let listItemType = delegate.listItemType[key] {
-//                documentation +=
-//                    "<p>A list of <a href=\"#\(listItemType)\">\(listItemType)</a> values.</p>"
-//            }
             for attribute in delegate.enumeration.filter({ $0.0 == key }) {
                 documentation += "Valid values for <code>\(key)</code> are<ul>"
                 for type in attribute.value {
@@ -261,7 +257,6 @@ final class AttributesParser: NSObject, XMLParserDelegate {
     var attributes = [ParsedAttribute]()
     var indices = [String: Int]()
     var enumeration = [String: [String]]()
-//    var listItemType = [String: String]()
     var memberTypes = [String: [String]]()
     var simpleTypeDoc = [String: String]()
 
@@ -360,10 +355,6 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                     break
                 }
             }
-//        case "xsd:list":
-//            if let value = attributeDict["itemType"] {
-//                listItemType[inSimpleType!] = value
-//            }
         case "xsd:enumeration":
             if let value = attributeDict["value"] {
                 if enumeration[inSimpleType!] == nil {
@@ -394,6 +385,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                 inAnnotation = id  // started special annotation section
                 overviewDoc += "<h2 id=\"\(id)\">\(id)</h2>\n"
             }
+        // case "xsd:list":
         // case "xsd:restriction":
         // case "xsd:schema":
         default:
