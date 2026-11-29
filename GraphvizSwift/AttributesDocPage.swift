@@ -8,11 +8,24 @@
 import SwiftUI
 import WebKit
 
+class Decider: WebPage.NavigationDeciding {
+    func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
+        if let url = action.request.url {
+            if url.absoluteString.hasPrefix("about:blank") {
+                return .allow  // allow local navigation
+            } else {
+                NSWorkspace.shared.open(url) // open link in browser
+            }
+        }
+        return .cancel
+    }
+}
+
 @Observable final class AttributesDocPage {
-    let page = WebPage()
+    let page = WebPage(navigationDecider: Decider())
 
     init() {
-        page.load(html: parsedAttributes.documentation)
+        page.load(html: parsedAttributes.documentation) // baseURL default is "about:blank"
     }
 
     func overview() {

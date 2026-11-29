@@ -79,7 +79,7 @@
         </xsd:annotation>
 -
         <xsd:list itemType="..." />
--
+- OR -
         <xsd:union memberTypes="..." />
 - OR -
         <xsd:restriction base="string">
@@ -607,6 +607,24 @@
             <xsd:enumeration value="source" />
             <xsd:enumeration value="max" />
             <xsd:enumeration value="sink" />
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="ratioType">
+        <xsd:annotation>
+            <xsd:documentation>
+            <![CDATA[
+                <p>
+                    Aspect ratios for drawing
+                </p>
+            ]]>
+            </xsd:documentation>
+        </xsd:annotation>
+        <xsd:restriction base="string">
+            <xsd:enumeration value="fill" />
+            <xsd:enumeration value="compress" />
+            <xsd:enumeration value="expand" />
+            <xsd:enumeration value="auto" />
         </xsd:restriction>
     </xsd:simpleType>
 
@@ -2452,7 +2470,10 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Sets the aspect ratio (drawing height/drawing width) for the drawing. Note that this is adjusted before the <a href="#size">size</a> attribute constraints are enforced.
+                    Sets the aspect ratio (drawing height/drawing width) for the drawing
+                </p>
+                <p>
+                    Note that this is adjusted before the <a href="#size">size</a> attribute constraints are enforced.
                 </p>
                 <p>
                     Note that <code>fill, compress, expand</code> settings depend on <a href="#size">size</a> being set.
