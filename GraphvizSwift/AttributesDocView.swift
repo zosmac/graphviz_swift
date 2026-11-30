@@ -1,5 +1,5 @@
 //
-//  AttributesDocPage.swift
+//  AttributesDocView.swift
 //  GraphvizSwift
 //
 //  Created by Keefe Hayes on 11/14/25.
@@ -8,6 +8,37 @@
 import SwiftUI
 import WebKit
 
+/// AttributesDocView displays documentation of DOT language attributes and types.
+struct AttributesDocView: View {
+    private let attributesDocPage = AttributesDocPage()
+
+    var body: some View {
+        VStack(spacing: 0.0) {
+            HStack {
+                Button("Overview", systemImage: "house") {
+                    attributesDocPage.overview()
+                }
+                .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
+                Button("Attribute Types") {
+                    attributesDocPage.types()
+                }
+                .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
+                Button("Attributes") {
+                    attributesDocPage.attributes()
+                }
+                .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
+            }
+            .padding(
+                EdgeInsets(top: 5, leading: 10, bottom: 5, trailing: 0)
+            )
+            WebView(attributesDocPage.page)
+                .padding(
+                    EdgeInsets(top: 5, leading: 0, bottom: 0, trailing: 0)
+                )
+        }
+
+    }
+}
 class Decider: WebPage.NavigationDeciding {
     func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
         if let url = action.request.url {
