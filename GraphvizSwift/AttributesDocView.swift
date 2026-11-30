@@ -10,21 +10,21 @@ import WebKit
 
 /// AttributesDocView displays documentation of DOT language attributes and types.
 struct AttributesDocView: View {
-    private let attributesDocPage = AttributesDocPage()
+    @Environment(AttributesDocPage.self) private var attributesDocPage
 
     var body: some View {
         VStack(spacing: 0.0) {
             HStack {
-                Button("Overview", systemImage: "house") {
-                    attributesDocPage.overview()
-                }
-                .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
-                Button("Attribute Types") {
-                    attributesDocPage.types()
-                }
-                .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
-                Button("Attributes") {
-                    attributesDocPage.attributes()
+                Group {
+                    Button("Overview", systemImage: "house") {
+                        attributesDocPage.overview()
+                    }
+                    Button("Attribute Types") {
+                        attributesDocPage.types()
+                    }
+                    Button("Attributes") {
+                        attributesDocPage.attributes()
+                    }
                 }
                 .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
             }
@@ -36,9 +36,11 @@ struct AttributesDocView: View {
                     EdgeInsets(top: 5, leading: 0, bottom: 0, trailing: 0)
                 )
         }
-
+        .toolbarBackground(Color.accentColor.opacity(0.3))
     }
 }
+
+/// Decider directs navigation to open Graphviz web page links in the browser.
 class Decider: WebPage.NavigationDeciding {
     func decidePolicy(for action: WebPage.NavigationAction, preferences: inout WebPage.NavigationPreferences) async -> WKNavigationActionPolicy {
         if let url = action.request.url {
@@ -52,11 +54,12 @@ class Decider: WebPage.NavigationDeciding {
     }
 }
 
+/// AttributesDocPage loads the Attributes Documentation parsed from attributes.xml.
 @Observable final class AttributesDocPage {
     let page = WebPage(navigationDecider: Decider())
 
     init() {
-        page.load(html: parsedAttributes.documentation) // baseURL default is "about:blank"
+        page.load(html: parsedAttributes.documentation) // default baseURL is "about:blank"
     }
 
     func overview() {

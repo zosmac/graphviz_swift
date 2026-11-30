@@ -880,9 +880,8 @@
             ]]>
             </xsd:documentation>
         </xsd:annotation>
+    </xsd:simpleType>
 
-
-                    
     <!--  ATTRIBUTES -->
 
     <!-- xsd:attribute template

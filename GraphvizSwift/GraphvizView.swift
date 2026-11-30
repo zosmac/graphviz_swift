@@ -10,8 +10,6 @@ import UniformTypeIdentifiers
 
 /// GraphvizView displays the rendered graph and the attributes and file contents inspectors.
 struct GraphvizView: View {
-    @Environment(\.openWindow) var openWindow
-
     @Binding var document: GraphvizDocument
 
     @State private var viewType =

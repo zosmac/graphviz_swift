@@ -9,7 +9,7 @@ import SwiftUI
 
 // AttributesView shows the values of graph, node, and edge attributes of a graph.
 struct AttributesView: View {
-    @Environment(\.colorScheme) var colorScheme
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.appearsActive) private var appearsActive
     @Environment(AttributesDocPage.self) var attributesDocPage
 

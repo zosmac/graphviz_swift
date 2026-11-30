@@ -273,7 +273,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
             overviewDoc += string
         } else if let name = inAttribute {
             if attributes[indices[name]!].doc.isEmpty {
-                attributes[indices[name]!].doc = "<h2 id=\"\(name)\">\(name) "
+                attributes[indices[name]!].doc = "<h1 id=\"\(name)\"><a href=\"https://graphviz.org/docs/attrs/\(name)/\">\(name)</a> "
                 let type = attributes[indices[name]!].simpleType
                 if simpleTypeDoc[type] == nil {
                     attributes[indices[name]!].doc += "<i>\(type)</i>"
@@ -288,12 +288,12 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                             "<a href=\"#\(type)\"><i>\(type)</i></a>"
                     }
                 }
-                attributes[indices[name]!].doc += "</h2>\n"
+                attributes[indices[name]!].doc += "</h1>\n"
             }
             attributes[indices[name]!].doc += string
         } else if let name = inSimpleType {
             if simpleTypeDoc[name] == nil {
-                simpleTypeDoc[name] = "<a id=\"\(name)\" href=\"https://graphviz.org/docs/attr-types/\(name)/\"><h2>\(name)</h2></a>\n"
+                simpleTypeDoc[name] = "<h1 id=\"\(name)\"><a href=\"https://graphviz.org/docs/attr-types/\(name)/\">\(name)</a></h1>\n"
             }
             simpleTypeDoc[name]! += string
         }
@@ -383,7 +383,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
             if let id = attributeDict["id"] {
                 // only top level annotations in the "overview" (special annotation section) have id, to create an anchor target.
                 inAnnotation = id  // started special annotation section
-                overviewDoc += "<h2 id=\"\(id)\">\(id)</h2>\n"
+                overviewDoc += "<h1 id=\"\(id)\">\(id)</h1>\n"
             }
         // case "xsd:list":
         // case "xsd:restriction":

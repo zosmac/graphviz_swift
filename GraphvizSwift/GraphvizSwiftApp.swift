@@ -24,7 +24,6 @@ extension FocusedValues {
 /// GraphvizSwiftApp creates the graphviz document views and attributes documentation window.
 @main struct GraphvizSwiftApp: App {
     @AppStorage("viewType") private var viewType = defaultViewType
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.openWindow) private var openWindow
     @FocusedBinding(\.saveViewType) private var saveViewType
 
@@ -34,7 +33,7 @@ extension FocusedValues {
     var body: some Scene {
         DocumentGroup(newDocument: GraphvizDocument()) {
             GraphvizView(document: $0.$document)
-                .environment(attributesDocPage)
+                .environment(attributesDocPage) // to propagate to AttributesView
                 .onAppear {
                     if !attributesDocLaunched {
                         attributesDocLaunched = true
@@ -80,33 +79,10 @@ extension FocusedValues {
         .defaultSize(width: 800, height: 600)
         .defaultPosition(UnitPoint(x: 0.4, y: 0.1))
 
-        UtilityWindow("Attributes Documentation", id: "AttributesDocView") {
-            VStack(spacing: 0.0) {
-                HStack {
-                    Button("Overview", systemImage: "house") {
-                        attributesDocPage.overview()
-                    }
-                    .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
-                    Button("Attribute Types") {
-                        attributesDocPage.types()
-                    }
-                    .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
-                    Button("Attributes") {
-                        attributesDocPage.attributes()
-                    }
-                    .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
-                }
-                .padding(
-                    EdgeInsets(top: 5, leading: 10, bottom: 5, trailing: 0)
-                )
-                WebView(attributesDocPage.page)
-                    .padding(
-                        EdgeInsets(top: 5, leading: 0, bottom: 0, trailing: 0)
-                    )
-            }
-            .toolbarBackground(Color.accentColor.opacity(0.3))
+        Window("Attributes Documentation", id: "AttributesDocView") {
+            AttributesDocView()
+                .environment(attributesDocPage)
         }
-        .commandsRemoved()
         .defaultSize(width: 350, height: 500)
         .defaultPosition(.topTrailing)
 
