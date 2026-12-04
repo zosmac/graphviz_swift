@@ -138,8 +138,8 @@ final class ParsedAttributes {
                     color-scheme: light dark; /* Enables support for light-dark() */
                     --background-color: light-dark(#fff, #333);
                     --text-color: light-dark(#000, #fff);
-                    --link-color: light-dark(#00f, #88f);
-                    --code-background-color: light-dark(#ddd, #666);
+                    --link-color: light-dark(#00f, #aaf);
+                    --code-background-color: light-dark(#eee, #666);
                 }
                 table {
                     border-collapse: collapse; /* Collapse borders for a clean grid */
@@ -155,15 +155,24 @@ final class ParsedAttributes {
                     font-size: 10pt;
                 }
                 h1 {
-                    font-size: 13pt;
+                    font-size: 14pt;
                     font-weight: bold;
+                }
+                h2 > a[href] {
+                    font-size: 12pt;
+                    font-weight: bold;
+                    color: var(--link-color);
                 }
                 h2 {
                     font-size: 12pt;
                 }
-                a[href] {
+                a[href^="#"] {
                     font-family: Menlo,monospace;
-                    font-size: 9pt;
+                    font-size: 8pt;
+                    color: var(--link-color);
+                }
+                a[href] {
+                    font-size: 10pt;
                     color: var(--link-color);
                 }
                 code {
@@ -273,7 +282,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
             overviewDoc += string
         } else if let name = inAttribute {
             if attributes[indices[name]!].doc.isEmpty {
-                attributes[indices[name]!].doc = "<h1 id=\"\(name)\"><a href=\"https://graphviz.org/docs/attrs/\(name)/\">\(name)</a> "
+                attributes[indices[name]!].doc = "<h2 id=\"\(name)\"><a href=\"https://graphviz.org/docs/attrs/\(name)/\">\(name)</a> "
                 let type = attributes[indices[name]!].simpleType
                 if simpleTypeDoc[type] == nil {
                     attributes[indices[name]!].doc += "<i>\(type)</i>"
@@ -288,12 +297,12 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                             "<a href=\"#\(type)\"><i>\(type)</i></a>"
                     }
                 }
-                attributes[indices[name]!].doc += "</h1>\n"
+                attributes[indices[name]!].doc += "</h2>\n"
             }
             attributes[indices[name]!].doc += string
         } else if let name = inSimpleType {
             if simpleTypeDoc[name] == nil {
-                simpleTypeDoc[name] = "<h1 id=\"\(name)\"><a href=\"https://graphviz.org/docs/attr-types/\(name)/\">\(name)</a></h1>\n"
+                simpleTypeDoc[name] = "<h2 id=\"\(name)\"><a href=\"https://graphviz.org/docs/attr-types/\(name)/\">\(name)</a></h2>\n"
             }
             simpleTypeDoc[name]! += string
         }
