@@ -163,34 +163,32 @@
                 <p>
                     Colors can be specified using one of five formats:
                 </p>
-                <p>
-                    <table><tbody>
-                        <tr>
-                            <td><code>#%2x%2x%2x</code></td>
-                            <td>Red-Green-Blue (RGB)</td>
-                        </tr>
-                        <tr>
-                            <td><code>#%1x%1x%1x</code></td>
-                            <td>Shorthand Red-Green-Blue (RGB)</td>
-                        </tr>
-                        <tr>
-                            <td><code>#%2x%2x%2x%2x</code></td>
-                            <td>Red-Green-Blue-Alpha (RGBA)</td>
-                        </tr>
-                        <tr>
-                            <td><code>H[,&#160;]+S[,&#160;]+V</code></td>
-                            <td>Hue-Saturation-Value (HSV) 0.0 &lt;= H,S,V &lt;= 1.0</td>
-                        </tr>
-                        <tr>
-                            <td><code>H[,&#160;]+S[,&#160;]+V[,&#160;]A</code></td>
-                            <td>Hue-Saturation-Value-Alpha (HSVA) 0.0 &lt;= H,S,V,A &lt;= 1.0</td>
-                        </tr>
-                        <tr>
-                            <td>string</td>
-                            <td><a href="https://www.graphviz.org/doc/info/colors.html">color name</a></td>
-                        </tr>
-                    </tbody></table>
-                </p>
+                <table><tbody>
+                    <tr>
+                        <td><code>#%2x%2x%2x</code></td>
+                        <td>Red-Green-Blue (RGB)</td>
+                    </tr>
+                    <tr>
+                        <td><code>#%1x%1x%1x</code></td>
+                        <td>Shorthand Red-Green-Blue (RGB)</td>
+                    </tr>
+                    <tr>
+                        <td><code>#%2x%2x%2x%2x</code></td>
+                        <td>Red-Green-Blue-Alpha (RGBA)</td>
+                    </tr>
+                    <tr>
+                        <td><code>H[,&#160;]+S[,&#160;]+V</code></td>
+                        <td>Hue-Saturation-Value (HSV) 0.0 &lt;= H,S,V &lt;= 1.0</td>
+                    </tr>
+                    <tr>
+                        <td><code>H[,&#160;]+S[,&#160;]+V[,&#160;]A</code></td>
+                        <td>Hue-Saturation-Value-Alpha (HSVA) 0.0 &lt;= H,S,V,A &lt;= 1.0</td>
+                    </tr>
+                    <tr>
+                        <td>string</td>
+                        <td><a href="https://www.graphviz.org/doc/info/colors.html">color name</a></td>
+                    </tr>
+                </tbody></table>
                 <p>
                     The specification for the RGB and RGBA formats are the format strings used by <code>sscanf</code> to scan the color value. Thus, these values have the form "#RGB" or "#RGBA", where R, G, B, and A each consist of 2 hexadecimal digits, and can be separated by whitespace. As of Graphviz 9.0.0, RGB components can also be given as 1 hexadecimal digit. These are each doubled to form 2-digit components, similar to shorthand HTML colors. HSV colors have the form of 3 or (as of Graphviz 8.0.1) 4 numbers between 0 and 1, separated by whitespace or commas.
                 </p>
@@ -516,7 +514,7 @@
                     <code>%f,%f('!')?</code> representing the point (x,y). The optional '!' indicates the node position should not change (input-only).
                 </p>
                 <p>
-                    If <code><a href="#dim">dim</a>=3</code>, point may also have the format <code>%f,%f,%f('!')?</code> to represent the point (x,y,z).
+                    If <a href="#dim">dim</a><code>=3</code>, point may also have the format <code>%f,%f,%f('!')?</code> to represent the point (x,y,z).
                 </p>
             ]]>
             </xsd:documentation>
@@ -697,7 +695,7 @@
                 <ul>
                     <li><a href="https://graphviz.org/doc/info/shapes.html#polygon">polygon-based</a></li>
                     <li><a href="https://graphviz.org/doc/info/shapes.html#record">record-based</a></li>
-                        <li><ahref="https://graphviz.org/doc/info/shapes.html#epsf">user-defined</a></li>
+                        <li><a href="https://graphviz.org/doc/info/shapes.html#epsf">user-defined</a></li>
                 </ul>
                 <p>
                 The record-based shape has largely been superseded and greatly generalized by <a href="https://graphviz.org/doc/info/shapes.html#html">HTML-like labels</a>. That is, instead of using <code>shape=record</code>, consider using <code>shape=none</code> and an HTML-like label.
@@ -1031,7 +1029,7 @@
                     When a cluster attribute, it is used as the initial background for the cluster. If a cluster has a filled <a href="#style">style</a>, the cluster's <a href="#fillcolor">fillcolor</a> will overlay the background color.
                 </p>
                 <p>
-                If the value is a <a href="#colorList">colorList</a>, a gradient fill is used. By default, this is a linear fill; setting <code><a href="#style">style</a>=radial</code> will cause a radial fill. Only two colors are used. If the second color (after a colon) is missing, the default color is used for it. See also the <a href="#gradientangle">gradientangle</a> attribute for setting the gradient angle.
+                If the value is a <a href="#colorList">colorList</a>, a gradient fill is used. By default, this is a linear fill; setting <a href="#style">style</a><code>=radial</code> will cause a radial fill. Only two colors are used. If the second color (after a colon) is missing, the default color is used for it. See also the <a href="#gradientangle">gradientangle</a> attribute for setting the gradient angle.
                 </p>
                 <p>
                     For certain output formats, such as PostScript, no fill is done for the root graph unless <code>bgcolor</code> is explicitly set.
@@ -1114,7 +1112,7 @@
                     Whether the subgraph is a cluster
                 </p>
                 <p>
-                    Subgraph clusters are rendered differently, e.g. <code><a href="https://graphviz.org/docs/layouts/dot/">dot</a></code> renders a box around subgraph clusters, but doesn't draw a box around non-subgraph clusters.
+                    Subgraph clusters are rendered differently, e.g. <a href="https://graphviz.org/docs/layouts/dot/">dot</a> renders a box around subgraph clusters, but doesn't draw a box around non-subgraph clusters.
                 </p>
                 <p>
                     The <code>cluster</code> attribute is also used by the <code>cluster</code> binary to pass information it has computed to <code>gvmap</code> later consuming its generated graph.
@@ -1159,7 +1157,7 @@
                     For the latter, use the <a href="#fontcolor">fontcolor</a> attribute.
                 </p>
                 <p>
-                    For edges, the value can either be a single <code>color</code> or a <a href="#colorList">colorList</a>.
+                    For edges, the value can either be a single color or a <a href="#colorList">colorList</a>.
                 </p>
                 <p>
                     In the latter case, the edge is drawn using parallel splines or lines, one for each color in the list, in the order given.
@@ -1291,7 +1289,7 @@
                     If set too small, connected components may overlap.
                 </p>
                 <p>
-                    Only applicable if <code><a href="#pack">pack</a>=false</code>.
+                    Only applicable if <a href="#pack">pack</a><code>=false</code>.
                 </p>
             ]]>
             </xsd:documentation>
@@ -1369,10 +1367,10 @@
                     If true, constraints are generated for each edge in the largest (heuristic) directed acyclic subgraph such that the edge must point downwards.
                 </p>
                 <p>
-                    Only valid when <code><a href="#mode">mode</a>=ipsep</code>.
+                    Only valid when <a href="#mode">mode</a><code>=ipsep</code>.
                 </p>
                 <p>
-                    If <code>hier</code>, generates level constraints similar to those used with <code><a href="#mode">mode</a>=hier</code>. The main difference is that, in the latter case, only these constraints are involved, so a faster solver can be used.
+                    If <code>hier</code>, generates level constraints similar to those used with <a href="#mode">mode</a><code>=hier</code>. The main difference is that, in the latter case, only these constraints are involved, so a faster solver can be used.
                 </p>
             ]]>
             </xsd:documentation>
@@ -1384,7 +1382,7 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Distortion factor for <code><a href="#shape">shape</a>=polygon</code>
+                    Distortion factor for <a href="#shape">shape</a><code>=polygon</code>
                 </p>
                 <p>
                     Positive values cause top part to be larger than bottom; negative values do the opposite.
@@ -1469,10 +1467,10 @@
                     See also:
                 </p>
                 <ul>
-                    <li><a href="#headtooltip">headtooltip</li>
-                    <li><a href="#labeltooltip">labeltooltip</li>
-                    <li><a href="#tailtooltip">tailtooltip</li>
-                    <li><a href="#tooltip">tooltip</li>
+                    <li><a href="#headtooltip">headtooltip</a></li>
+                    <li><a href="#labeltooltip">labeltooltip</a></li>
+                    <li><a href="#tailtooltip">tailtooltip</a></li>
+                    <li><a href="#tooltip">tooltip</a></li>
                 </ul>
             ]]>
             </xsd:documentation>
@@ -1533,7 +1531,7 @@
                     Margin used around polygons for purposes of spline edge routing
                 </p>
                 <p>
-                    The interpretation is the same as given for <a href=#sep">sep</a>. <code>esep</code> should normally be strictly less than <a href=#sep">sep</a>.
+                    The interpretation is the same as given for <a href="#sep">sep</a>. <code>esep</code> should normally be strictly less than <a href="#sep">sep</a>.
                 </p>
             ]]>
             </xsd:documentation>
@@ -1548,16 +1546,16 @@
                     Color used to fill the background of a node or cluster
                 </p>
                 <p>
-                    Assuming <code><a href="#style">style</a>=filled</code>, or a filled <a href="#arrowhead">arrowhead</a>.
+                    Assuming <a href="#style">style</a><code>=filled</code>, or a filled <a href="#arrowhead">arrowhead</a>.
                 </p>
                 <p>
-                    If <code>fillcolor</code> is not defined, <a href="#color">color</a> is used. (For clusters, if <code>color</code> is not defined, <a href="#bgcolor">bgcolor</a> is used.) If this is not defined, the default is used, except for <code><a href="#shape">shape</a>=point</code> or when the output format is <code>MIF</code>, which use black by default.
+                    If <code>fillcolor</code> is not defined, <a href="#color">color</a> is used. (For clusters, if <code>color</code> is not defined, <a href="#bgcolor">bgcolor</a> is used.) If this is not defined, the default is used, except for <a href="#shape">shape</a><code>=point</code> or when the output format is <code>MIF</code>, which use black by default.
                 </p>
                 <p>
-                    If the value is a <a href="#colorList">colorList</a>, a gradient fill is used. By default, this is a linear fill; setting <code><a href="#style">style</a>=radial</code> will cause a radial fill. At present, only two colors are used. If the second color (after a colon) is missing, the default color is used for it.
+                    If the value is a <a href="#colorList">colorList</a>, a gradient fill is used. By default, this is a linear fill; setting <a href="#style">style</a><code>=radial</code> will cause a radial fill. At present, only two colors are used. If the second color (after a colon) is missing, the default color is used for it.
                 </p>
                 <p>
-                    See also the <a href="#gradientangle>gradientangle</a> attribute for setting the gradient angle.
+                    See also the <a href="#gradientangle">gradientangle</a> attribute for setting the gradient angle.
                 </p>
                 <p>
                     Note that a cluster inherits the root graph's attributes if defined. Thus, if the root graph has defined a <code>fillcolor</code>, this will override a <a href="#color">color</a> or <a href="#bgcolor">bgcolor</a> attribute set for the cluster.
@@ -1621,7 +1619,7 @@
 
                 </p>
                 <p>
-                    If Graphviz is not built with a high-level font library, fontname will be considered the name of a Type 1 or True Type font file. If you specify <code><a href="#fontname">fontname</a>=schlbk</code>, the tool will look for a file named <code>schlbk.ttf</code> or <code>schlbk.pfa</code> or <code>schlbk.pfb</code> in one of the directories specified by the <a href="#fontpath">fontpath</a> attribute. The lookup does support various aliases for the common fonts.
+                    If Graphviz is not built with a high-level font library, fontname will be considered the name of a Type 1 or True Type font file. If you specify <a href="#fontname">fontname</a><code>=schlbk</code>, the tool will look for a file named <code>schlbk.ttf</code> or <code>schlbk.pfa</code> or <code>schlbk.pfb</code> in one of the directories specified by the <a href="#fontpath">fontpath</a> attribute. The lookup does support various aliases for the common fonts.
                 </p>
             ]]>
             </xsd:documentation>
@@ -1851,10 +1849,10 @@
                     See also:
                 </p>
                 <ul>
-                    <li><a href="#edgetooltip">edgetooltip</li>
-                    <li><a href="#labeltooltip">labeltooltip</li>
-                    <li><a href="#tailtooltip">tailtooltip</li>
-                    <li><a href="#tooltip">tooltip</li>
+                    <li><a href="#edgetooltip">edgetooltip</a></li>
+                    <li><a href="#labeltooltip">labeltooltip</a></li>
+                    <li><a href="#tailtooltip">tailtooltip</a></li>
+                    <li><a href="#tooltip">tooltip</a></li>
                 </ul>
             ]]>
             </xsd:documentation>
@@ -1947,10 +1945,11 @@
                 <p>
                     Identifier for graph objects
                 </p>
+                <p>
                     Allows the graph author to provide an identifier for graph objects which is to be included in the output.
                 </p>
                 <p>
-                    Normal <code>\N</code>, </code>\E</code>, <code>\G</code> substitutions are applied.
+                    Normal <code>\N</code>, <code>\E</code>, <code>\G</code> substitutions are applied.
                 </p>
                 <p>
                     If provided, it is the responsibility of the provider to keep <code>id</code> values unique for its intended downstream use.
@@ -1991,7 +1990,7 @@
                     Unlike with the <a href="#shapefile">shapefile</a> attribute, the image is treated as node content rather than the entire node. In particular, an image can be contained in a node of any shape, not just a rectangle.
                 </p>
                 <p>
-                Only paths to local resources are supported. If you want to use a URL to a remote resource, see the <code><a href="https://gitlab.com/graphviz/graphviz/-/blob/main/contrib/dot_url_resolve.py">dot_url_resolve.py</a></code> script.
+                Only paths to local resources are supported. If you want to use a URL to a remote resource, see the <a href="https://gitlab.com/graphviz/graphviz/-/blob/main/contrib/dot_url_resolve.py">dot_url_resolve.py</a> script.
                 </p>
             ]]>
             </xsd:documentation>
@@ -2006,7 +2005,7 @@
                     A list of directories in which to look for image files
                 </p>
                 <p>
-                    When specified by the <code><a href="#image">image</a></code> attribute or using the <code>IMG<code> element in <a href="https://graphviz.org/doc/info/shapes.html#html">HTML-like labels</a>.
+                    When specified by the <a href="#image">image</a> attribute or using the <code>IMG</code> element in <a href="https://graphviz.org/doc/info/shapes.html#html">HTML-like labels</a>.
                 </p>
                 <p>
                     <code>imagepath</code> should be a list of (absolute or relative) pathnames, each separated by a semicolon ; (for Windows) or a colon : (all other OS).
@@ -2065,7 +2064,7 @@
                     In general, the image is given its natural size, (cf. <a href="#dpi">dpi</a>), and the node size is made large enough to contain its image, its label, its margin, and its peripheries.
                 </p>
                 <p>
-                    Its width and height will also be at least as large as its minimum <a href="#width">width</a> and <a href="#height">height</a>. If, however, <code><a href="fixedsize">fixedsize</a>=true</code>, the width and height attributes specify the exact size of the node.
+                    Its width and height will also be at least as large as its minimum <a href="#width">width</a> and <a href="#height">height</a>. If, however, <a href="fixedsize">fixedsize</a><code>=true</code>, the width and height attributes specify the exact size of the node.
                 </p>
                 <ul>
                     <li>During rendering, in the default case (<code>imagescale=false</code>), the image retains its natural size.</li>
@@ -2175,6 +2174,7 @@
                 <p>
                     The angle (in degrees) in polar coordinates of the head & tail edge labels.
                 </p>
+                <p>
                     Determines, along with <a href="#labeldistance">labeldistance</a>, determine where the <a href="#headlabel">headlabel</a> / <a href="#taillabel">taillabel</a> are placed with respect to the head / tail in polar coordinates.
                 </p>
                 <p>
@@ -2376,10 +2376,10 @@
                     See also:
                 </p>
                 <ul>
-                    <li><a href="#edgetooltip">edgetooltip</li>
-                    <li><a href="#headtooltip">headtooltip</li>
-                    <li><a href="#tailtooltip">tailtooltip</li>
-                    <li><a href="#tooltip">tooltip</li>
+                    <li><a href="#edgetooltip">edgetooltip</a></li>
+                    <li><a href="#headtooltip">headtooltip</a></li>
+                    <li><a href="#tailtooltip">tailtooltip</a></li>
+                    <li><a href="#tooltip">tooltip</a></li>
                 </ul>
             ]]>
             </xsd:documentation>
@@ -2419,7 +2419,7 @@
                     If true, the graph is rendered in landscape mode.
                 </p>
                 <p>
-                    Synonymous with <code><a href="#rotate">rotate</a>=90</code> or <code><a href="#orientation">orientation</a>=landscape</code>.
+                    Synonymous with <a href="#rotate">rotate</a><code>=90</code> or <a href="#orientation">orientation</a><code>=landscape</code>.
                 </p>
                 <p>
                     See also:
@@ -2535,7 +2535,7 @@
                     See also:
                 </p>
                 <ul>
-                    <li><a href="#minlen">minlen</li>
+                    <li><a href="#minlen">minlen</a></li>
                 </ul>
             ]]>
             </xsd:documentation>
@@ -2562,7 +2562,7 @@
                     Sptrictness of neato level constraints
                 </p>
                 <p>
-                    Specifies strictness of level constraints in <a href="https://graphviz.org/docs/layouts/neato/">neato</a> when <code><a href="#mode">mode</a>=ipsep</code> or <code>hier</code>.
+                    Specifies strictness of level constraints in <a href="https://graphviz.org/docs/layouts/neato/">neato</a> when <a href="#mode">mode</a><code>=ipsep</code> or <code>hier</code>.
                 </p>
                 <p>
                     Larger positive values mean stricter constraints, which demand more separation between levels. On the other hand, negative values will relax the constraints by allowing some overlap between the levels.
@@ -2643,7 +2643,7 @@
                     Logical tail of an edge
                 </p>
                 <p>
-                    When <code><a href="#compound">compound</a>=true</code>, if <code>ltail</code> is defined and is the name of a cluster containing the real tail, the edge is clipped to the boundary of the cluster.
+                    When <a href="#compound">compound</a><code>=true</code>, if <code>ltail</code> is defined and is the name of a cluster containing the real tail, the edge is clipped to the boundary of the cluster.
                 </p>
                 <p>
                     See the limitation regarding <a href="#undirected">undirected</a>.
@@ -3032,7 +3032,7 @@
                     If the value is <code>"orthoxy"</code> or <code>"orthoyx"</code>, overlaps are moved by optimizing two constraint problems, one for the x axis and one for the y. The suffix indicates which axis is processed first. If the value is "ortho", the technique is similar to "orthoxy" except a heuristic is used to reduce the bias between the two passes. If the value is <code>"ortho_yx"</code>, the technique is the same as <code>"ortho"</code>, except the roles of x and y are reversed. The values <code>"portho"</code>, <code>"porthoxy"</code>, <code>"porthoxy"</code>, and <code>"portho_yx"</code> are similar to the previous four, except only pseudo-orthogonal ordering is enforced.
                 </p>
                 <p>
-                    If the layout is done by <code>neato</code> with <code><a href="#mode">mode</a>="ipsep"</code>, then one can use <code>overlap=ipsep</code>. In this case, the overlap removal constraints are incorporated into the layout algorithm itself. N.B. At present, this only supports one level of clustering.
+                    If the layout is done by <code>neato</code> with <a href="#mode">mode</a><code>="ipsep"</code>, then one can use <code>overlap=ipsep</code>. In this case, the overlap removal constraints are incorporated into the layout algorithm itself. N.B. At present, this only supports one level of clustering.
                 </p>
                 <p>
                     Except for <code>fdp</code> and <code>sfdp</code>, the layouts assume <code>overlap="true"</code> as the default. Fdp first uses a number of passes using built-in, force-directed technique to remove overlaps. Thus, <code>fdp</code> accepts <code>overlap</code> with an integer prefix followed by a colon, specifying the number of tries. If there is no prefix, no initial tries will be performed. If there is nothing following a colon, none of the above methods will be attempted. By default, <code>fdp</code> uses <code>overlap="9:prism"</code>. Note that <code>overlap="true"</code>, <code>overlap="0:true"</code> and <code>overlap="0:"</code> all turn off all overlap removal.
@@ -3060,7 +3060,7 @@
                     Scale layout by factor, to reduce node overlap.
                 </p>
                 <p>
-                When <code><a href="#overlap">overlap</a>=prism</code>, the layout is scaled by this factor, thereby removing a fair amount of node overlap, and making node overlap removal faster and better able to retain the graph's shape.
+                When <a href="#overlap">overlap</a><code>=prism</code>, the layout is scaled by this factor, thereby removing a fair amount of node overlap, and making node overlap removal faster and better able to retain the graph's shape.
                 </p>
                 <ul>
                     <li>If <code>overlap_scaling</code> is negative, the layout is scaled by <code>-1*overlap_scaling</code> times the average label size.</li>
@@ -3115,6 +3115,7 @@
                 <p>
                     How connected components should be packed
                 </p>
+                <p>
                     (cf. <a href="#packMode">packMode</a>). Note that defining <code>packmode</code> will automatically turn on packing as though one had set <code>pack=true</code>.
                 </p>
             ]]>
@@ -3332,7 +3333,7 @@
                 <p>
                 <ul>
                     <li>If <code>rank="same"</code>, all nodes placed on the same rank.</li>
-                    <li>If <code>rank="min"</code>, all nodes placed on the minimum rank</li>.
+                    <li>If <code>rank="min"</code>, all nodes placed on the minimum rank</li>
                     <li>If <code>rank="source"</code>, all nodes placed on the minimum rank, and the only nodes on the minimum rank belong to some subgraph whose rank attribute is <code>rank="source"</code> or <code>rank="min"</code>.</li>
                 </ul>
                 <p>
@@ -3360,7 +3361,7 @@
                     For example, if <code>rankdir="LR"</code>, and barring cycles, an edge <code>T -&gt; H;</code> will go from left to right. By default, graphs are laid out from top to bottom.
                 </p>
                 <p>
-                This attribute also has a side-effect in determining how record nodes are interpreted. See https://graphviz.org/doc/info/shapes.html#record>record shapes</a>.
+                This attribute also has a side-effect in determining how record nodes are interpreted. See <a href="https://graphviz.org/doc/info/shapes.html#record">record shapes</a>.
                 </p>
 
             ]]>
@@ -3510,7 +3511,7 @@
                     If the root attribute is defined as the empty string, <code>twopi</code> will reset it to name of the node picked as the root node.
                 </p>
                 <p>
-                    For <code>twopi</code>, it is possible to have multiple roots, presumably one for each component. If more than one node in a component is marked as the code>root</code>, <code>twopi</code> will pick one.
+                    For <code>twopi</code>, it is possible to have multiple roots, presumably one for each component. If more than one node in a component is marked as the <code>root</code>, <code>twopi</code> will pick one.
                 </p>
             ]]>
             </xsd:documentation>
@@ -3655,7 +3656,7 @@
                     If only a single number is given, this is used for both dimensions.
                 </p>
                 <p>
-                    If unset but <a href=#esep">esep</a> is defined, the <code>sep</code> values will be set to the <a href=#esep">esep</a> values divided by <code>0.8</code>. If <a href=#esep">esep</a> is unset, the default value is used.
+                    If unset but <a href="#esep">esep</a> is defined, the <code>sep</code> values will be set to the <a href="#esep">esep</a> values divided by <code>0.8</code>. If <a href="#esep">esep</a> is unset, the default value is used.
                 </p>
             ]]>
             </xsd:documentation>
@@ -3688,7 +3689,7 @@
                     Sets the node's <code>shape="box"</code>. The image in the shapefile must be rectangular. The image formats supported as well as the precise semantics of how the file is used depends on the <a href="https://graphviz.org/docs/outputs/">output format</a>. For further details, see <a href="https://graphviz.org/docs/outputs/#image-formats">Image Formats</a> and <a href="https://graphviz.org/faq/#ext_image">External Image files</a>.
                 </p>
                 <p>
-                    There is one exception to this usage: If <code><a href="#shape">shape</a>="epsf"</code>, <code>shapefile</code> gives a filename containing a definition of the node in PostScript. The graphics defined must contain all of the node content, including any desired boundaries. For further details, see <a href="https://graphviz.org/faq/#ext_ps_file">External PostScript files</a>.
+                    There is one exception to this usage: If <a href="#shape">shape</a><code>="epsf"</code>, <code>shapefile</code> gives a filename containing a definition of the node in PostScript. The graphics defined must contain all of the node content, including any desired boundaries. For further details, see <a href="https://graphviz.org/faq/#ext_ps_file">External PostScript files</a>.
                 </p>
                 <p>
                     Only paths to local resources are supported. If you want to use a URL to a remote resource, see the <a href="https://gitlab.com/graphviz/graphviz/-/blob/main/contrib/dot_url_resolve.py">dot_url_resolve.py</a> script.
@@ -3718,7 +3719,7 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Number of sides if <code><a href="#shape">shape</a>=polygon</code>
+                    Number of sides if <a href="#shape">shape</a><code>=polygon</code>
                 </p>
             ]]>
             </xsd:documentation>
@@ -3754,7 +3755,7 @@
             <xsd:documentation>
             <![CDATA[
                 <p>
-                    Skew factor for <code><a href="#shape">shape</a>=polygon</code>
+                    Skew factor for <a href="#shape">shape</a><code>=polygon</code>
                 </p>
                 <p>
                     Positive values skew top of polygon to right; negative to left.
@@ -4002,10 +4003,10 @@
                     See also:
                 </p>
                 <ul>
-                    <li><a href="#edgetooltip">edgetooltip</li>
-                    <li><a href="#headtooltip">headtooltip</li>
-                    <li><a href="#labeltooltip">labeltooltip</li>
-                    <li><a href="#tooltip">tooltip</li>
+                    <li><a href="#edgetooltip">edgetooltip</a></li>
+                    <li><a href="#headtooltip">headtooltip</a></li>
+                    <li><a href="#labeltooltip">labeltooltip</a></li>
+                    <li><a href="#tooltip">tooltip</a></li>
                 </ul>
             ]]>
             </xsd:documentation>
@@ -4019,6 +4020,7 @@
                 <p>
                     If defined, <code>tailURL</code> is output as part of the tail label of the edge
                 </p>
+                <p>
                     Also, this value is used near the tail node, overriding any <a href="#URL">URL</a> value.
                 </p>
                 <p>
@@ -4065,12 +4067,12 @@
                     Valid options:
                 </p>
                 <ul>
-                    <li><code>"min": Move floating (loose) nodes to minimum <a href="#rank">rank</a>.</li>
-                    <li><code>"max": Move floating (loose) nodes to maximum <a href="#rank">rank</a>.</li>
+                    <li><code>"min"</code>: Move floating (loose) nodes to minimum <a href="#rank">rank</a>.</li>
+                    <li><code>"max"</code>: Move floating (loose) nodes to maximum <a href="#rank">rank</a>.</li>
                     <li>Otherwise, floating nodes are placed anywhere.</li>
                 </ul>
                 <p>
-                    Despite the name <code>TBbalance</code> ("Top-Bottom Balance"), this also works with left-right ranks, e.g. <code>rankdir=LR</code>.
+                    Despite the name <code>TBbalance</code> ("Top-Bottom Balance"), this also works with left-right ranks, e.g. <a href="#rankdir">rankdir</a><code>=LR</code>.
                 </p>
             ]]>
             </xsd:documentation>
@@ -4094,10 +4096,10 @@
                     See also:
                 </p>
                 <ul>
-                    <li><a href="#edgetooltip">edgetooltip</li>
-                    <li><a href="#headtooltip">headtooltip</li>
-                    <li><a href="#labeltooltip">labeltooltip</li>
-                    <li><a href="#tailtooltip">tailtooltip</li>
+                    <li><a href="#edgetooltip">edgetooltip</a></li>
+                    <li><a href="#headtooltip">headtooltip</a></li>
+                    <li><a href="#labeltooltip">labeltooltip</a></li>
+                    <li><a href="#tailtooltip">tailtooltip</a></li>
                 </ul>
             ]]>
             </xsd:documentation>
@@ -4118,7 +4120,7 @@
 
                 Use of color palettes results in less memory usage during creation of the bitmaps and smaller output files.
 
-                Usually, the only time it is necessary to specify the truecolor model is if the graph uses more than 256 colors. However, if one uses <code><a href="#bgcolor">bgcolor</a>=transparent</code> with a color palette, font antialiasing can show up as a fuzzy white area around characters. Using <code>truecolor=true</code> avoids this problem.
+                Usually, the only time it is necessary to specify the truecolor model is if the graph uses more than 256 colors. However, if one uses <a href="#bgcolor">bgcolor</a><code>=transparent</code> with a color palette, font antialiasing can show up as a fuzzy white area around characters. Using <code>truecolor=true</code> avoids this problem.
                 </p>
             ]]>
             </xsd:documentation>
@@ -4185,7 +4187,7 @@
                     Clipping window on final drawing.
                 </p>
                 <p>
-                    <code>viewport</codeL supersedes any <a href="#size">size</a> attribute. The width and height of the viewport specify precisely the final size of the output.
+                    <code>viewport</code> supersedes any <a href="#size">size</a> attribute. The width and height of the viewport specify precisely the final size of the output.
                 </p>
             ]]>
             </xsd:documentation>
@@ -4277,7 +4279,7 @@
                     These labels are added after all nodes and edges have been placed.
                 </p>
                 <p>
-                    The labels will be placed so that they do not overlap any node or label. This means it may not be possible to place all of them. To force placing all of them, set <code><a href="#forcelabels">forcelabels</a>=true</code>.
+                    The labels will be placed so that they do not overlap any node or label. This means it may not be possible to place all of them. To force placing all of them, set <a href="#forcelabels">forcelabels</a><code>=true</code>.
                 </p>
             ]]>
             </xsd:documentation>
@@ -4313,7 +4315,7 @@
                     If the graph has <a href="#dim">dim</a> set to 3 (or more), neato will use a node's <code>z</code> value for the z coordinate of its initial position if its <a href="#pos">pos</a> attribute is also defined.
                 </p>
                 <p>
-                    Even if no <code>z</code> values are specified in the input, it is necessary to declare a <code>z</code> attribute for nodes, e.g, using <code>node[z=""]</code> in order to get z values on output. Thus, setting <code><a href="#dim">dim</a>=3</code> but not declaring <code>z</code> will cause <code>neato -Tvrml</code> to layout the graph in 3D but project the layout onto the xy-plane for the rendering. If the <code>z</code> attribute is declared, the final rendering will be in 3D.
+                    Even if no <code>z</code> values are specified in the input, it is necessary to declare a <code>z</code> attribute for nodes, e.g, using <code>node[z=""]</code> in order to get z values on output. Thus, setting <a href="#dim">dim</a><code>=3</code> but not declaring <code>z</code> will cause <code>neato -Tvrml</code> to layout the graph in 3D but project the layout onto the xy-plane for the rendering. If the <code>z</code> attribute is declared, the final rendering will be in 3D.
                 </p>
             ]]>
             </xsd:documentation>

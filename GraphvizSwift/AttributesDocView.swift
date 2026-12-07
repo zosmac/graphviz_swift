@@ -19,11 +19,11 @@ struct AttributesDocView: View {
                     Button("Overview", systemImage: "house") {
                         attributesDocPage.overview()
                     }
-                    Button("Attribute Types") {
-                        attributesDocPage.types()
-                    }
                     Button("Attributes") {
                         attributesDocPage.attributes()
+                    }
+                    Button("Attribute Types") {
+                        attributesDocPage.types()
                     }
                 }
                 .glassEffect(.regular.tint(Color.accentColor.opacity(0.3)))
@@ -72,21 +72,21 @@ class Decider: WebPage.NavigationDeciding {
         }
     }
     
-    func types() {
-        Task { @MainActor in
-            do {
-                try await page.callJavaScript(
-                    "window.location.hash='#attributetypes'"
-                )
-            } catch { print(error) }
-        }
-    }
-    
     func attributes() {
         Task { @MainActor in
             do {
                 try await page.callJavaScript(
                     "window.location.hash='#attributes'"
+                )
+            } catch { print(error) }
+        }
+    }
+    
+    func types() {
+        Task { @MainActor in
+            do {
+                try await page.callJavaScript(
+                    "window.location.hash='#attributetypes'"
                 )
             } catch { print(error) }
         }

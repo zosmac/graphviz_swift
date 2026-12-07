@@ -133,6 +133,11 @@ final class ParsedAttributes {
             )
         }
         var documentation = """
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+            <meta charset="utf-8">
+            <title>Graphviz Attributes Documentation</title>
             <style>
                 :root {
                     color-scheme: light dark; /* Enables support for light-dark() */
@@ -182,45 +187,13 @@ final class ParsedAttributes {
                     color: var(--text-color);
                 }
             </style>
-            <html><body id="home">
+            </head>
+            <body id="home">
                 <h1 id="overview">Overview</h1>
                     \(delegate.overviewDoc)
-                <h1 id="attributetypes">Attribute Types</h1>
+                <h1 id="attributes">Attributes</h1>
             """
-        for key in delegate.simpleTypeDoc.keys.sorted() {
-            // print(key)
-            if delegate.memberTypes[key] != nil {
-                continue // skip documenting type that is a union of existing types
-            }
-            if let simpleTypeDoc = delegate.simpleTypeDoc[key],
-                !simpleTypeDoc.isEmpty
-            {
-                documentation += simpleTypeDoc
-            }
-            for attribute in delegate.enumeration.filter({ $0.0 == key }) {
-                documentation += "Valid values for <code>\(key)</code> are<ul>"
-                for type in attribute.value {
-                    documentation += "<li><code>\(type)</code></li>"
-                }
-                documentation += "</ul>"
-            }
-            documentation += "<code>\(key)</code> is a valid type for<ul>"
-            for attribute in delegate.attributes.filter({
-                if let memberTypes = delegate.memberTypes[$0.simpleType],
-                    memberTypes.contains(key)
-                {
-                    return true
-                }
-                return $0.simpleType == key
-            }) {
-                // print("\t\(attribute.name)")
-                documentation +=
-                    "<li><a href=\"#\(attribute.name)\">\(attribute.name)</a></li>"
-            }
-            documentation += "</ul>"
-        }
-
-        documentation += "<h1 id=\"attributes\">Attributes</h1>"
+        
         var kinds = Array(repeating: [ParsedAttribute](), count: kindMax)
         for attribute in delegate.attributes.sorted() {
             attribute.enumeration = delegate.enumeration[attribute.simpleType]
@@ -254,9 +227,50 @@ final class ParsedAttributes {
                 )
             }
         }
+        
+        documentation += "<h1 id=\"attributetypes\">Attribute Types</h1>"
+        for key in delegate.simpleTypeDoc.keys.sorted() {
+            // print(key)
+            if delegate.memberTypes[key] != nil {
+                continue // skip documenting type that is a union of existing types
+            }
+            if let simpleTypeDoc = delegate.simpleTypeDoc[key],
+                !simpleTypeDoc.isEmpty
+            {
+                documentation += simpleTypeDoc
+            }
+            for attribute in delegate.enumeration.filter({ $0.0 == key }) {
+                documentation += "Valid values for <code>\(key)</code> are<ul>"
+                for type in attribute.value {
+                    documentation += "<li><code>\(type)</code></li>"
+                }
+                documentation += "</ul>"
+            }
+            documentation += "<code>\(key)</code> is a valid type for<ul>"
+            for attribute in delegate.attributes.filter({
+                if let memberTypes = delegate.memberTypes[$0.simpleType],
+                    memberTypes.contains(key)
+                {
+                    return true
+                }
+                return $0.simpleType == key
+            }) {
+                // print("\t\(attribute.name)")
+                documentation +=
+                    "<li><a href=\"#\(attribute.name)\">\(attribute.name)</a></li>"
+            }
+            documentation += "</ul>"
+        }
 
         self.documentation = documentation + "</body></html>"
         self.kinds = kinds
+        let docData = documentation.data(using: .utf8)
+        let doc = URL.documentsDirectory.appendingPathComponent("attributesdoc.html")
+        do {
+            try docData?.write(to: doc)
+        } catch {
+            print("save failed \(error)")
+        }
     }
 }
 
