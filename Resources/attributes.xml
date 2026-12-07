@@ -64,6 +64,19 @@
         </xsd:documentation>
     </xsd:annotation>
 
+    <xsd:annotation id="types">
+        <xsd:documentation>
+        <![CDATA[
+            <p>
+                The tools accept standard C representations for <code>int</code> and <code>double</code> types. For the <code>bool</code> type, TRUE values are represented by <code>true</code> or <code>yes</code> (case-insensitive) and any non-zero integer, and FALSE values by <code>false</code> or <code>no</code> (case-insensitive) and zero. In addition, there are a variety of specialized types such as <a href="#arrowType">arrowType</a>, <a href="#color">color</a>, <a href="#point">point</a> and <a href="#rankdir">rankdir</a>. Legal values expected by attributes are given in the <a href="#attributetypes">Attribute Types</a> catalogue of the schemas/types/grammars.
+            </p>
+            <p>
+                The syntax for describing legal type strings is a mixture of literal strings, stdio encodings (e.g., %f for a double), and regular expressions. For regular expressions, (...)* indicates 0 or more copies of the expression enclosed in the parentheses, (...)+ indicates 1 or more, and (...)? denotes 0 or 1 copy.
+            </p>
+        ]]>
+        </xsd:documentation>
+    </xsd:annotation>
+
     <!-- ATTRIBUTE TYPES -->
 
     <!-- xsd:simpleType template

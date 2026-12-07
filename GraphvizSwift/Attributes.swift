@@ -103,8 +103,7 @@ struct Attributes {
                 kinds[kind].append(
                     Attribute(
                         attribute: attribute,
-                        value: settings[kind][attribute.name] as? String
-                            ?? attribute.value
+                        value: settings[kind][attribute.name] as? String ?? attribute.value
                     )
                 )
             }
@@ -159,9 +158,13 @@ final class ParsedAttributes {
                     font-family: sans-serif;
                     font-size: 10pt;
                 }
-                h1 {
+                h1 > a[href] {
                     font-size: 14pt;
                     font-weight: bold;
+                    color: var(--link-color);
+                }
+                h1 {
+                    font-size: 14pt;
                 }
                 h2 > a[href] {
                     font-size: 12pt;
@@ -173,11 +176,10 @@ final class ParsedAttributes {
                 }
                 a[href^="#"] {
                     font-family: Menlo,monospace;
-                    font-size: 8pt;
+                    font-size: 9pt;
                     color: var(--link-color);
                 }
                 a[href] {
-                    font-size: 10pt;
                     color: var(--link-color);
                 }
                 code {
@@ -193,49 +195,31 @@ final class ParsedAttributes {
                     \(delegate.overviewDoc)
             """
 
-        documentation += "\n<h1 id=\"attributes\">Attributes</h1>\n"
+        documentation += "\n<h1 id=\"attributes\"><a href=\"https://graphviz.org/doc/info/attrs.html\">Attributes</a></h1>\n"
         var kinds = Array(repeating: [ParsedAttribute](), count: kindMax)
         for attribute in delegate.attributes.sorted() {
             attribute.enumeration = delegate.enumeration[attribute.simpleType]
             documentation += "\n" + attribute.doc
 
-            if attribute.graph != nil {
-                kinds[AGRAPH].append(
-                    ParsedAttribute(
-                        copy: attribute,
-                        kind: AGRAPH,
-                        attribute.graph!
-                    )
-                )
+            if let dflt = attribute.graph {
+                kinds[AGRAPH].append(ParsedAttribute(copy: attribute, kind: AGRAPH, dflt))
             }
-            if attribute.node != nil {
-                kinds[AGNODE].append(
-                    ParsedAttribute(
-                        copy: attribute,
-                        kind: AGNODE,
-                        attribute.node!
-                    )
-                )
+            if let dflt = attribute.node {
+                kinds[AGNODE].append(ParsedAttribute(copy: attribute, kind: AGNODE, dflt))
             }
-            if attribute.edge != nil {
-                kinds[AGEDGE].append(
-                    ParsedAttribute(
-                        copy: attribute,
-                        kind: AGEDGE,
-                        attribute.edge!
-                    )
-                )
+            if let dflt = attribute.edge {
+                kinds[AGEDGE].append(ParsedAttribute(copy: attribute, kind: AGEDGE, dflt))
             }
         }
         
-        documentation += "\n<h1 id=\"attributetypes\">Attribute Types</h1>\n"
+        documentation += "\n<h1 id=\"attributetypes\"><a href=\"https://graphviz.org/docs/attr-types/\">Attribute Types</a></h1>\n"
         for key in delegate.simpleTypeDoc.keys.sorted() {
             // print(key)
             if delegate.memberTypes[key] != nil {
                 continue // skip documenting type that is a union of existing types
             }
             if let simpleTypeDoc = delegate.simpleTypeDoc[key],
-                !simpleTypeDoc.isEmpty
+               !simpleTypeDoc.isEmpty
             {
                 documentation += simpleTypeDoc
             }
@@ -249,15 +233,14 @@ final class ParsedAttributes {
             documentation += "<code>\(key)</code> is a valid type for\n<ul>\n"
             for attribute in delegate.attributes.filter({
                 if let memberTypes = delegate.memberTypes[$0.simpleType],
-                    memberTypes.contains(key)
+                   memberTypes.contains(key)
                 {
                     return true
                 }
                 return $0.simpleType == key
             }) {
                 // print("\t\(attribute.name)")
-                documentation +=
-                    "<li><a href=\"#\(attribute.name)\">\(attribute.name)</a></li>\n"
+                documentation += "<li><a href=\"#\(attribute.name)\">\(attribute.name)</a></li>\n"
             }
             documentation += "</ul>\n"
         }
@@ -303,12 +286,10 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                 } else {
                     if let memberTypes = memberTypes[type] {
                         attributes[indices[name]!].doc += memberTypes.map {
-                            type in
-                            "<a href=\"#\(type)\"><i>\(type)</i></a>"
+                            "<a href=\"#\($0)\"><i>\($0)</i></a>"
                         }.joined(separator: " ")
                     } else {
-                        attributes[indices[name]!].doc +=
-                            "<a href=\"#\(type)\"><i>\(type)</i></a>"
+                        attributes[indices[name]!].doc += "<a href=\"#\(type)\"><i>\(type)</i></a>"
                     }
                 }
                 attributes[indices[name]!].doc += "</h2>"
@@ -353,10 +334,10 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                 }
                 let index = indices[name]!
                 attributes[index].simpleType =
-                    attributeDict["type"] ?? attributes[index].simpleType
+                attributeDict["type"] ?? attributes[index].simpleType
                 attributes[index].defaultValue = attributeDict["default"]
             } else if let name = attributeDict["ref"],
-                let index = indices[name]
+                      let index = indices[name]
             {
                 // defaultValue meanings:
                 // - if nil, this attribute is not for this KIND
@@ -408,9 +389,9 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                 inAnnotation = id  // started special annotation section
                 overviewDoc += "<h1 id=\"\(id)\">\(id)</h1>"
             }
-        // case "xsd:list":
-        // case "xsd:restriction":
-        // case "xsd:schema":
+            // case "xsd:list":
+            // case "xsd:restriction":
+            // case "xsd:schema":
         default:
             break
         }
