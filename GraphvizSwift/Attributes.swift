@@ -191,9 +191,9 @@ final class ParsedAttributes {
             <body id="home">
                 <h1 id="overview">Overview</h1>
                     \(delegate.overviewDoc)
-                <h1 id="attributes">Attributes</h1>
             """
-        
+
+        documentation += "\n<h1 id=\"attributes\">Attributes</h1>\n"
         var kinds = Array(repeating: [ParsedAttribute](), count: kindMax)
         for attribute in delegate.attributes.sorted() {
             attribute.enumeration = delegate.enumeration[attribute.simpleType]
@@ -228,7 +228,7 @@ final class ParsedAttributes {
             }
         }
         
-        documentation += "<h1 id=\"attributetypes\">Attribute Types</h1>"
+        documentation += "\n<h1 id=\"attributetypes\">Attribute Types</h1>\n"
         for key in delegate.simpleTypeDoc.keys.sorted() {
             // print(key)
             if delegate.memberTypes[key] != nil {
@@ -240,13 +240,13 @@ final class ParsedAttributes {
                 documentation += simpleTypeDoc
             }
             for attribute in delegate.enumeration.filter({ $0.0 == key }) {
-                documentation += "Valid values for <code>\(key)</code> are<ul>"
+                documentation += "Valid values for <code>\(key)</code> are\n<ul>\n"
                 for type in attribute.value {
-                    documentation += "<li><code>\(type)</code></li>"
+                    documentation += "<li><code>\(type)</code></li>\n"
                 }
-                documentation += "</ul>"
+                documentation += "</ul>\n"
             }
-            documentation += "<code>\(key)</code> is a valid type for<ul>"
+            documentation += "<code>\(key)</code> is a valid type for\n<ul>\n"
             for attribute in delegate.attributes.filter({
                 if let memberTypes = delegate.memberTypes[$0.simpleType],
                     memberTypes.contains(key)
@@ -257,9 +257,9 @@ final class ParsedAttributes {
             }) {
                 // print("\t\(attribute.name)")
                 documentation +=
-                    "<li><a href=\"#\(attribute.name)\">\(attribute.name)</a></li>"
+                    "<li><a href=\"#\(attribute.name)\">\(attribute.name)</a></li>\n"
             }
-            documentation += "</ul>"
+            documentation += "</ul>\n"
         }
 
         self.documentation = documentation + "</body></html>"
@@ -311,12 +311,12 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                             "<a href=\"#\(type)\"><i>\(type)</i></a>"
                     }
                 }
-                attributes[indices[name]!].doc += "</h2>\n"
+                attributes[indices[name]!].doc += "</h2>"
             }
             attributes[indices[name]!].doc += string
         } else if let name = inSimpleType {
             if simpleTypeDoc[name] == nil {
-                simpleTypeDoc[name] = "<h2 id=\"\(name)\"><a href=\"https://graphviz.org/docs/attr-types/\(name)/\">\(name)</a></h2>\n"
+                simpleTypeDoc[name] = "\n<h2 id=\"\(name)\"><a href=\"https://graphviz.org/docs/attr-types/\(name)/\">\(name)</a></h2>"
             }
             simpleTypeDoc[name]! += string
         }
@@ -406,7 +406,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
             if let id = attributeDict["id"] {
                 // only top level annotations in the "overview" (special annotation section) have id, to create an anchor target.
                 inAnnotation = id  // started special annotation section
-                overviewDoc += "<h1 id=\"\(id)\">\(id)</h1>\n"
+                overviewDoc += "<h1 id=\"\(id)\">\(id)</h1>"
             }
         // case "xsd:list":
         // case "xsd:restriction":

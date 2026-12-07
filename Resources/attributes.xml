@@ -3361,9 +3361,8 @@
                     For example, if <code>rankdir="LR"</code>, and barring cycles, an edge <code>T -&gt; H;</code> will go from left to right. By default, graphs are laid out from top to bottom.
                 </p>
                 <p>
-                This attribute also has a side-effect in determining how record nodes are interpreted. See <a href="https://graphviz.org/doc/info/shapes.html#record">record shapes</a>.
+                    This attribute also has a side-effect in determining how record nodes are interpreted. See <a href="https://graphviz.org/doc/info/shapes.html#record">record shapes</a>.
                 </p>
-
             ]]>
             </xsd:documentation>
         </xsd:annotation>
