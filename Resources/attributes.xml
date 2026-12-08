@@ -11,6 +11,13 @@
         <xsd:documentation>
         <![CDATA[
             <p>
+                The Attributes Inspector View lists attributes for customising a Graphviz layout by graph, node, and edge. Attribute values are set to any specified in the layout's file, or with their default values.
+            </p>
+            <p>
+                See <a href="#attributes">Attributes</a> for the name and type of each attribute (strings representing legal values of that type), and where applicable any restrictions on the use of the attribute.
+            </p>
+                To edit a layout file directly, select the "GV" view type.
+            <p>
                 Note that attribute names are case-sensitive. This is usually true for attribute values as well, unless noted.
             </p>
             <p>
@@ -29,11 +36,12 @@
                 Further details concerning the setting of attributes can be found in the description of the <a href="https://www.graphviz.org/doc/info/lang.html">DOT language.</a>
             </p>
             <p>
-                From the Help menu, select Graphviz Help to open Graphviz documentation in your browser.
+                From the Help menu, select
             </p>
-            <p>
-                From the Help menu, select GraphvizSwift Help to view the README.
-            </p>
+            <ul>
+                <li><i>Graphviz Help</i> to open Graphviz documentation in your browser.</li>
+                <li><i>GraphvizSwift Help</i> to view the project README.</li>
+            </ul>
         ]]>
         </xsd:documentation>
     </xsd:annotation>
@@ -68,7 +76,10 @@
         <xsd:documentation>
         <![CDATA[
             <p>
-                The tools accept standard C representations for <code>int</code> and <code>double</code> types. For the <code>bool</code> type, TRUE values are represented by <code>true</code> or <code>yes</code> (case-insensitive) and any non-zero integer, and FALSE values by <code>false</code> or <code>no</code> (case-insensitive) and zero. In addition, there are a variety of specialized types such as <a href="#arrowType">arrowType</a>, <a href="#color">color</a>, <a href="#point">point</a> and <a href="#rankdir">rankdir</a>. Legal values expected by attributes are given in the <a href="#attributetypes">Attribute Types</a> catalogue of the schemas/types/grammars.
+                The tools accept standard C representations for <code>int</code> and <code>double</code> types. For the <code>bool</code> type, TRUE values are represented by <code>true</code> or <code>yes</code> (case-insensitive) and any non-zero integer, and FALSE values by <code>false</code> or <code>no</code> (case-insensitive) and zero. In addition, there are a variety of specialized types such as <a href="#arrowType">arrowType</a>, <a href="#color">color</a>, <a href="#point">point</a> and <a href="#rankdir">rankdir</a>.
+            </p>
+            <p>
+                See <a href="#attributetypes">Attribute Types</a> for a catalogue of the schemas/types/grammars expected by <a href="#attributes">attributes</a>.
             </p>
             <p>
                 The syntax for describing legal type strings is a mixture of literal strings, stdio encodings (e.g., %f for a double), and regular expressions. For regular expressions, (...)* indicates 0 or more copies of the expression enclosed in the parentheses, (...)+ indicates 1 or more, and (...)? denotes 0 or 1 copy.
