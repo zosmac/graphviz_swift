@@ -13,6 +13,9 @@ let parsedAttributes = ParsedAttributes()
 /// kindMax specifies the size for arrays of attributes by kind
 let kindMax = max(AGRAPH, AGNODE, AGEDGE) + 1
 
+/// samenames identifies attributes and types with the same names, in order to distinguish the anchor id for each
+let samenames = ["color", "pagedir", "rankdir", "shape", "style"]
+
 /// Attribute reflects a graph, node, or edge property after the graph's setting applied.
 struct Attribute: Identifiable, Equatable, Hashable {
     let id: UUID
@@ -285,21 +288,24 @@ final class AttributesParser: NSObject, XMLParserDelegate {
                     attributes[indices[name]!].doc += "<i>\(type)</i>"
                 } else {
                     if let memberTypes = memberTypes[type] {
-                        attributes[indices[name]!].doc += memberTypes.map {
-                            "<a href=\"#\($0)\"><i>\($0)</i></a>"
+                        attributes[indices[name]!].doc += memberTypes.map { type in
+                            let id = samenames.contains(type) ? type + "_t" : type
+                            return "<a href=\"#\(id)\"><i>\(type)</i></a>"
                         }.joined(separator: " ")
                     } else {
-                        attributes[indices[name]!].doc += "<a href=\"#\(type)\"><i>\(type)</i></a>"
+                        let id = samenames.contains(type) ? type + "_t" : type
+                        attributes[indices[name]!].doc += "<a href=\"#\(id)\"><i>\(type)</i></a>"
                     }
                 }
                 attributes[indices[name]!].doc += "</h2>"
             }
             attributes[indices[name]!].doc += string
-        } else if let name = inSimpleType {
-            if simpleTypeDoc[name] == nil {
-                simpleTypeDoc[name] = "\n<h2 id=\"\(name)\"><a href=\"https://graphviz.org/docs/attr-types/\(name)/\">\(name)</a></h2>"
+        } else if let type = inSimpleType {
+            if simpleTypeDoc[type] == nil {
+                let id = samenames.contains(type) ? type + "_t" : type
+                simpleTypeDoc[type] = "\n<h2 id=\"\(id)\"><a href=\"https://graphviz.org/docs/attr-types/\(type)/\">\(type)</a></h2>"
             }
-            simpleTypeDoc[name]! += string
+            simpleTypeDoc[type]! += string
         }
     }
 
