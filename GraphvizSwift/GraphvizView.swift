@@ -38,6 +38,7 @@ struct GraphvizView: View {
     @State private var saveViewPresented = false
     @State private var inspectorPresented = false
     @State private var messagePresented = false
+    @State private var isEditing = true
 
     @State private var rendering = Data()
     @State private var attributes: Attributes?
@@ -47,36 +48,39 @@ struct GraphvizView: View {
         @Bindable var graph = Graph(text: document.text)
 
         HSplitView {
-            TextEditor(text: $document.text)
-                .autocorrectionDisabled()
-                .font(
-                    .system(
-                        size: textSize * (zoomText + viewText),
-                        design: .monospaced
+            if isEditing {
+                TextEditor(text: $document.text)
+                    .autocorrectionDisabled()
+                    .font(
+                        .system(
+                            size: textSize * (zoomText + viewText),
+                            design: .monospaced
+                        )
                     )
-                )
-                .padding(10)
-                .onChange(of: document.text) {
-                    graph = Graph(text: document.text)
-                    (rendering, logMessages, attributes) = graph.render(
-                        layoutEngine: layoutEngine,
-                        viewType: viewType,
-                        settings: settings
-                    )
-                }
-                .gesture(
-                    MagnifyGesture()
-                        .onChanged {
-                            if zoomText + $0.magnification - 1.0 > 0 {
-                                viewText = $0.magnification - 1.0
+                    .padding(10)
+                    .frame(minWidth: 200)
+                    .onChange(of: document.text) {
+                        graph = Graph(text: document.text)
+                        (rendering, logMessages, attributes) = graph.render(
+                            layoutEngine: layoutEngine,
+                            viewType: viewType,
+                            settings: settings
+                        )
+                    }
+                    .gesture(
+                        MagnifyGesture()
+                            .onChanged {
+                                if zoomText + $0.magnification - 1.0 > 0 {
+                                    viewText = $0.magnification - 1.0
+                                }
                             }
-                        }
-                        .onEnded { _ in
-                            zoomText += viewText
-                            viewText = 0.0
-                        }
-                )
-            
+                            .onEnded { _ in
+                                zoomText += viewText
+                                viewText = 0.0
+                            }
+                    )
+            }
+
             ViewByType(
                 document: $document,
                 viewType: viewType,
@@ -136,6 +140,14 @@ struct GraphvizView: View {
         }
         .toolbarBackground(Color.accentColor.opacity(0.3))
         .toolbar(id: "GraphvizViewToolbar") {
+            ToolbarItem(id: "Edit", placement: .navigation) {
+                Button(
+                    "Edit",
+                    systemImage: "sidebar.leading"
+                ) {
+                    isEditing.toggle()
+                }
+            }
             ToolbarItem(id: "Layout Engine") {
                 LayoutPicker(layoutEngine: $layoutEngine)
             }
