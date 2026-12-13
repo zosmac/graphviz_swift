@@ -35,8 +35,8 @@ struct GraphvizDocument: FileDocument {
 
     init(configuration: ReadConfiguration) throws {
         guard let data = configuration.file.regularFileContents,
-            let text = String(data: data, encoding: .utf8)
-        else {
+              let text = String(data: data, encoding: .utf8)
+                else {
             throw CocoaError(.fileReadUnknown)
         }
         self.text = text

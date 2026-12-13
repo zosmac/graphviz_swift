@@ -25,18 +25,21 @@ extension FocusedValues {
 @main struct GraphvizSwiftApp: App {
     @AppStorage("viewType") private var viewType = defaultViewType
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.dismissWindow) private var dismissWindow
     @FocusedBinding(\.saveViewType) private var saveViewType
 
     private let attributesDocPage = AttributesDocPage()
+    @State private var firstTime = true
     @State private var attributesDocLaunched = false
 
     var body: some Scene {
         DocumentGroup(newDocument: GraphvizDocument()) {
             GraphvizView(document: $0.$document)
-                .environment(attributesDocPage) // to propagate to AttributesView
+                .environment(attributesDocPage)
                 .onAppear {
-                    if !attributesDocLaunched {
+                    if firstTime && !attributesDocLaunched {
                         attributesDocLaunched = true
+                        firstTime = false
                         openWindow(id: "AttributesDocView")
                     }
                 }
@@ -47,10 +50,22 @@ extension FocusedValues {
             CommandGroup(replacing: .importExport) {
                 SaveViewButton(viewType: (saveViewType ?? viewType))
             }
-            CommandGroup(after: .singleWindowList) {
-                Section {
-                    WindowVisibilityToggle(windowID: "AttributesDocView")
+            CommandGroup(replacing: .singleWindowList) {
+                Button {
+                    attributesDocLaunched.toggle()
+                    if attributesDocLaunched {
+                        openWindow(id: "AttributesDocView")
+                    } else {
+                        dismissWindow(id: "AttributesDocView")
+                    }
+                } label: {
+                    Toggle(
+                        "Attributes Documentation",
+                        systemImage: "checkmark",
+                        isOn: $attributesDocLaunched
+                    )
                 }
+                .keyboardShortcut("A", modifiers: [.option, .command])
             }
             CommandGroup(replacing: .help) {
                 Button("GraphvizSwift Help") {
@@ -79,9 +94,12 @@ extension FocusedValues {
         .defaultSize(width: 800, height: 600)
         .defaultPosition(UnitPoint(x: 0.4, y: 0.1))
 
-        Window("Attributes Documentation", id: "AttributesDocView") {
+        UtilityWindow("Attributes Documentation", id: "AttributesDocView") {
             AttributesDocView()
                 .environment(attributesDocPage)
+                .onDisappear {
+                    attributesDocLaunched = false
+                }
         }
         .defaultSize(width: 350, height: 500)
         .defaultPosition(.topTrailing)

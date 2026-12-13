@@ -10,9 +10,7 @@ import UniformTypeIdentifiers
 import WebKit
 
 struct ViewByType: View {
-    @AppStorage("textSize") var textSize = defaultTextSize
-    @Environment(\.documentConfiguration) private var configuration:
-        DocumentConfiguration?
+    @AppStorage("textSize") private var textSize = defaultTextSize
 
     @Binding var document: GraphvizDocument
     let viewType: String
@@ -27,21 +25,6 @@ struct ViewByType: View {
 
     var body: some View {
         switch UTType(filenameExtension: viewType)! {
-        case document.docType:
-            TextEditor(text: $document.text)
-                .autocorrectionDisabled()
-                .font(
-                    .system(
-                        size: textSize * (zoomScale + viewScale),
-                        design: .monospaced
-                    )
-                )
-                .padding(10)
-                .onChange(of: document.text) {
-                    print(
-                        "text changed for file \(configuration?.fileURL, default: "?")"
-                    )
-                }
         case .canon, .gv, .json:
             if let text = String(data: rendering, encoding: .utf8) {
                 ScrollView {
@@ -83,9 +66,9 @@ struct ViewByType: View {
                             .resizable()
                             .frame(
                                 width: image.size.width
-                                    * (zoomScale + viewScale),
+                                * (zoomScale + viewScale),
                                 height: image.size.height
-                                    * (zoomScale + viewScale)
+                                * (zoomScale + viewScale)
                             )
                             .background(.white)
                     }

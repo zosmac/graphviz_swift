@@ -19,21 +19,14 @@ struct SettingsView: View {
     @AppStorage("inputScale") var inputScale = defaultInputScale
     @AppStorage("viewType") var viewType = defaultViewType
     @AppStorage("textSize") var textSize = defaultTextSize
+    let textRange = 8.0...36.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 VStack(alignment: .leading) {
                     ViewTypePicker(viewType: $viewType)
-                    Picker(selection: $layoutEngine) {
-                        ForEach(layoutEngines, id: \.self) {
-                            Text($0)
-                                .frame(width: 60, alignment: .leading)
-                        }
-                    } label: {
-                        Text("Layout Engine")
-                            .frame(width: 110, alignment: .leading)
-                    }
+                    LayoutPicker(layoutEngine: $layoutEngine)
                 }
                 Spacer()
                 Image(nsImage: NSApp.applicationIconImage)
@@ -41,13 +34,13 @@ struct SettingsView: View {
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 64, height: 64, alignment: .trailing)
             }
-            Slider(value: $textSize, in: 9...32, step: 1) {
+            Slider(value: $textSize, in: textRange, step: 1) {
                 Text("Text Size (\(textSize, specifier: "%.f") pts)")
                     .frame(width: 110, alignment: .leading)
             } minimumValueLabel: {
-                Text("9")
+                Text(textRange.lowerBound.formatted())
             } maximumValueLabel: {
-                Text("32")
+                Text(textRange.upperBound.formatted())
             }
             HStack {
                 Text("Input Scale")

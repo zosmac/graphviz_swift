@@ -97,13 +97,14 @@ struct AttributesView: View {
                     }
                 }
             }
+            Spacer()
         }
     }
 
     func tint(_ accent: Bool) -> Color {
         accent
-            ? Color.accentColor.opacity(0.3)
-            : colorScheme == .light ? Color.white : Color.black
+        ? Color.accentColor.opacity(0.3)
+        : colorScheme == .light ? Color.white : Color.black
     }
 
     func docPagePosition(attributes: [Attribute], row: Attribute.ID?) {
@@ -134,7 +135,7 @@ struct ValueView: View {
 
     var body: some View {
         TextField(label, text: $value)
-            //            .disabled(isDisabled)
+        //            .disabled(isDisabled)
             .onSubmit {
                 if let kind {
                     settings[kind][attribute.name] = value

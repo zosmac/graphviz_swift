@@ -13,17 +13,14 @@ import UniformTypeIdentifiers
     var text: String
     var attributes: Attributes!
     let logMessages = LogMessages()
-    private var layoutEngine =
-        UserDefaults.standard.string(forKey: "layoutEngine")
-        ?? defaultLayoutEngine
 
     init(text: String) {
         self.text = text
     }
 
-    func render(viewType: String, settings: [[String: String]]) -> Data {
+    func render(layoutEngine: String, viewType: String, settings: [[String: String]]) -> (Data, LogMessages, Attributes?) {
         let logHandler = LogHandler(logMessages: logMessages)
-        return logHandler.capture {
+        let data = logHandler.capture {
             print(
                 "RENDER for \(viewType) \(UTType(filenameExtension: viewType)!)"
             )
@@ -88,5 +85,6 @@ import UniformTypeIdentifiers
             }
             return Data()
         } as! Data
+        return (data, logMessages, attributes)
     }
 }

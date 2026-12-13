@@ -10,12 +10,15 @@ import UniformTypeIdentifiers
 
 struct ViewTypePicker: View {
     @Binding var viewType: String
+    var docType: UTType?
 
     var body: some View {
         Picker(selection: $viewType) {
             ForEach(viewableContentTypes, id: \.self) {
-                Text($0.uppercased()).tag($0)
-                    .frame(width: 60, alignment: .leading)
+                if $0 != docType?.preferredFilenameExtension {
+                    Text($0.uppercased()).tag($0)
+                        .frame(width: 60, alignment: .leading)
+                }
             }
         } label: {
             Text("View Type")
@@ -23,24 +26,6 @@ struct ViewTypePicker: View {
         }
     }
 }
-
-let layoutEngines: [String] = {
-    var count: Int32 = 0
-    let context = gvContext()
-    defer { gvFreeContext(context) }
-
-    guard let list = gvPluginList(context, "layout", &count) else { return [] }
-    var set = Set<String>()
-    for i in 0..<Int(count) {
-        if let layoutEngine = list[i] {
-            set.insert(String(cString: layoutEngine))
-            free(layoutEngine)
-        }
-    }
-    free(list)
-    print(set)
-    return Array(set).sorted()
-}()
 
 let viewableContentTypes: [String] = {
     var count: Int32 = 0
@@ -52,8 +37,8 @@ let viewableContentTypes: [String] = {
     for i in 0..<Int(count) {
         if let device = list[i] {
             if let utType = UTType(filenameExtension: String(cString: device)),
-                let fileExtension = utType.preferredFilenameExtension,
-                !utType.isDynamic
+               let fileExtension = utType.preferredFilenameExtension,
+               !utType.isDynamic
             {
                 set.insert(fileExtension)
             }

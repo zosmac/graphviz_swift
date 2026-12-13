@@ -31,7 +31,7 @@ struct SaveViewButton: View {
 struct SaveViewSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.documentConfiguration) private var configuration:
-        DocumentConfiguration?
+    DocumentConfiguration?
 
     let viewType: String
     let rendering: Data
@@ -78,7 +78,7 @@ struct SaveViewSheet: View {
                 } message: {
                     Text(
                         saveError?.localizedDescription
-                            ?? "Unknown error occurred."
+                        ?? "Unknown error occurred."
                     )
                 }
             } else {
