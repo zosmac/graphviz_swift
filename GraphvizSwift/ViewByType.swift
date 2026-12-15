@@ -12,7 +12,7 @@ import WebKit
 struct ViewByType: View {
     @AppStorage("textSize") private var textSize = defaultTextSize
 
-    @Binding var document: GraphvizDocument
+    @Bindable var document: GraphvizDocument
     let viewType: String
     @Binding var rendering: Data
     @Binding var zoomScale: CGFloat
@@ -26,23 +26,17 @@ struct ViewByType: View {
     var body: some View {
         switch UTType(filenameExtension: viewType)! {
         case .canon, .gv, .json:
-            if let text = String(data: rendering, encoding: .utf8) {
-                ScrollView {
-                    Text(text)
-                        .multilineTextAlignment(.leading)
-                        .font(.system(size: textSize * (zoomScale + viewScale)))
-                        .frame(
-                            maxWidth: .infinity,
-                            maxHeight: .infinity,
-                            alignment: .topLeading
-                        )
-                        .padding(10)
-                }
-            } else {
-                ErrorMessageView(
-                    message:
-                        "Render failed: select Messages Button to view error."
-                )
+            ScrollView {
+                let text = String(decoding: rendering, as: UTF8.self)
+                Text(text)
+                    .multilineTextAlignment(.leading)
+                    .font(.system(size: textSize * (zoomScale + viewScale)))
+                    .frame(
+                        maxWidth: .infinity,
+                        maxHeight: .infinity,
+                        alignment: .topLeading
+                    )
+                    .padding(10)
             }
         case .svg:  // large SVG files do not display successfully with NSImage
             if let mimeType = UTType(filenameExtension: viewType)?

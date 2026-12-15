@@ -8,6 +8,7 @@
 import Foundation
 
 /// parsedAttributes contains the decoded attributes.xml
+@MainActor
 let parsedAttributes = ParsedAttributes()
 
 /// kindMax specifies the size for arrays of attributes by kind
@@ -98,6 +99,7 @@ final class ParsedAttribute: Comparable {
 struct Attributes {
     let kinds: [[Attribute]]  // by kind: AGRAPH, AGNODE, AGEDGE
 
+    @MainActor
     init(applying settings: [[AnyHashable: Any]]) {
         var kinds = Array(repeating: [Attribute](), count: kindMax)
         // merge document's attribute settings into its attributes
@@ -116,7 +118,8 @@ struct Attributes {
 }
 
 /// ParsedAttributes contains Graphviz attributes, by kind of graph, node, or edge, and documentation of the attributes.
-final class ParsedAttributes {
+@MainActor
+final class ParsedAttributes: Sendable {
     let kinds: [[ParsedAttribute]]  // by kind: AGRAPH, AGNODE, AGEDGE
     let documentation: String
 
@@ -432,9 +435,7 @@ final class AttributesParser: NSObject, XMLParserDelegate {
         _ parser: XMLParser,
         foundCDATA CDATABlock: Data
     ) {
-        if let string = String(data: CDATABlock, encoding: .utf8) {
-            addHTML { string }
-        }
+        addHTML { String(decoding: CDATABlock, as: UTF8.self) }
     }
 
     // foundCharacters are betwen tags, and probably a mistake.

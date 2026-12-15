@@ -113,7 +113,7 @@ struct AttributesView: View {
             href += attributes[index].name
         }
         do {
-            Task { @MainActor in
+            Task {
                 do {
                     try await attributesDocPage.page.callJavaScript(
                         "window.location.hash='\(href)'"

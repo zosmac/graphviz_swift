@@ -47,7 +47,15 @@ class Decider: WebPage.NavigationDeciding {
             if url.absoluteString.hasPrefix("about:blank") {
                 return .allow  // allow local navigation
             } else {
-                NSWorkspace.shared.open(url) // open link in browser
+                Task {
+                    let configuration = NSWorkspace.OpenConfiguration()
+                    configuration.activates = false
+                    NSWorkspace.shared
+                        .open(
+                            url,
+                            configuration: configuration
+                        )
+                }
             }
         }
         return .cancel
@@ -55,7 +63,8 @@ class Decider: WebPage.NavigationDeciding {
 }
 
 /// AttributesDocPage loads the Attributes Documentation parsed from attributes.xml.
-@Observable final class AttributesDocPage {
+@Observable @MainActor
+final class AttributesDocPage {
     let page = WebPage(navigationDecider: Decider())
 
     init() {
@@ -63,7 +72,7 @@ class Decider: WebPage.NavigationDeciding {
     }
 
     func overview() {
-        Task { @MainActor in
+        Task {
             do {
                 try await page.callJavaScript(
                     "window.location.hash='#overview'"
@@ -73,7 +82,7 @@ class Decider: WebPage.NavigationDeciding {
     }
     
     func attributes() {
-        Task { @MainActor in
+        Task {
             do {
                 try await page.callJavaScript(
                     "window.location.hash='#attributes'"
@@ -83,7 +92,7 @@ class Decider: WebPage.NavigationDeciding {
     }
     
     func types() {
-        Task { @MainActor in
+        Task {
             do {
                 try await page.callJavaScript(
                     "window.location.hash='#attributetypes'"

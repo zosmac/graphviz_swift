@@ -8,7 +8,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-nonisolated extension UTType {
+extension UTType {
     static var gv: UTType {
         UTType(exportedAs: "com.att.graphviz.graph")
     }
@@ -21,29 +21,43 @@ nonisolated extension UTType {
 }
 
 /// GraphvizDocument contains the contents of the file.
-struct GraphvizDocument: FileDocument {
+@Observable
+final class GraphvizDocument: Document {
     static let readableContentTypes: [UTType] = [.gv, .canon]
     static let writableContentTypes: [UTType] = [.gv, .canon]
 
-    let docType: UTType
+    let configuration: URLDocumentConfiguration
     var text: String
-
-    init() {
+    
+    init(configuration: URLDocumentConfiguration) {
+        self.configuration = configuration
         self.text = ""
-        self.docType = .gv
     }
 
-    init(configuration: ReadConfiguration) throws {
-        guard let data = configuration.file.regularFileContents,
-              let text = String(data: data, encoding: .utf8)
-                else {
-            throw CocoaError(.fileReadUnknown)
+    func reader(configuration: sending ReadConfiguration) -> sending FileWrapperDocumentReader<String> {
+        FileWrapperDocumentReader(configuration) { fileWrapper in
+            guard let data = fileWrapper.regularFileContents
+                    else {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+            return String(decoding: data, as: UTF8.self)
         }
-        self.text = text
-        self.docType = configuration.contentType
     }
 
-    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        return .init(regularFileWithContents: Data(text.utf8))
+    @MainActor
+    func apply(snapshot: sending String, previous: sending String?) async throws {
+        text = snapshot
+    }
+
+    func writer(configuration: sending WriteConfiguration) -> sending FileWrapperDocumentWriter<String> {
+        FileWrapperDocumentWriter(configuration) { snapshot, _ in
+            FileWrapper(regularFileWithContents: Data(snapshot.utf8))
+        }
+    }
+
+    @MainActor
+    func snapshot(contentType: UTType) async throws -> sending String {
+        print("snapshot is of content type \(contentType)")
+        return text
     }
 }

@@ -25,7 +25,8 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 VStack(alignment: .leading) {
-                    ViewTypePicker(viewType: $viewType)
+                    ViewTypePicker(viewType: $viewType,
+                                   excluding: GraphvizDocument.readableContentTypes)
                     LayoutPicker(layoutEngine: $layoutEngine)
                 }
                 Spacer()

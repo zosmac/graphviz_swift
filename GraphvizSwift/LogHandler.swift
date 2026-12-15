@@ -15,12 +15,13 @@ struct LogMessage: NotificationCenter.MainActorMessage {
 }
 
 /// LogMessages holds the block of log messages captured during graph.render. This type is a member of an instance of observable class Graph so that the post of the messages can be detected by the Text view of the Messages button.
-@Observable final class LogMessages: Sendable {
+@Observable @MainActor
+final class LogMessages {
     var block: String = ""
 }
 
 /// LogHandler receives log messages during graph render. Its capture method provides a wrapper for capturing log messages from graphviz API calls to display in the UI.
-@Observable final class LogHandler: Sendable {
+@Observable final class LogHandler {
     static let captureLock = OSAllocatedUnfairLock()
     let logMessages: LogMessages
 
@@ -28,6 +29,7 @@ struct LogMessage: NotificationCenter.MainActorMessage {
         self.logMessages = logMessages
     }
 
+    @MainActor
     func capture(block: () -> Any) -> Any {
         Self.captureLock.lock()
         defer { Self.captureLock.unlock() }

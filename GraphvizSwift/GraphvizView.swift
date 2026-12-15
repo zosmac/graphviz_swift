@@ -16,7 +16,7 @@ struct GraphvizView: View {
         \.documentConfiguration
     ) private var configuration: DocumentConfiguration?
 
-    @Binding var document: GraphvizDocument
+    @Bindable var document: GraphvizDocument
 
     @State private var layoutEngine = UserDefaults.standard.string(
         forKey: "layoutEngine"
@@ -82,7 +82,7 @@ struct GraphvizView: View {
             }
 
             ViewByType(
-                document: $document,
+                document: document,
                 viewType: viewType,
                 rendering: $rendering,
                 zoomScale: $zoomScale,
@@ -154,8 +154,7 @@ struct GraphvizView: View {
             ToolbarItem(id: "View Type") {
                 ControlGroup("View Type") {
                     ViewTypePicker(
-                        viewType: $viewType,
-                        docType: document.docType
+                        viewType: $viewType
                     )
                     SaveViewButton(viewType: viewType)
                 }

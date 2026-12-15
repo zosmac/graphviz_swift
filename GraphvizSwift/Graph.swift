@@ -9,7 +9,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// Graph bridges a Graphviz document to its views.
-@Observable final class Graph {
+@Observable @MainActor
+final class Graph {
     var text: String
     var attributes: Attributes!
     let logMessages = LogMessages()

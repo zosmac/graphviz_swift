@@ -9,13 +9,17 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ViewTypePicker: View {
+    @Environment(\.documentConfiguration) private var configuration:
+    DocumentConfiguration?
+
     @Binding var viewType: String
-    var docType: UTType?
+    var excluding: [UTType] = []
 
     var body: some View {
         Picker(selection: $viewType) {
             ForEach(viewableContentTypes, id: \.self) {
-                if $0 != docType?.preferredFilenameExtension {
+                if $0 != configuration?.fileURL?.pathExtension,
+                   !excluding.map({$0.preferredFilenameExtension}).contains($0) {
                     Text($0.uppercased()).tag($0)
                         .frame(width: 60, alignment: .leading)
                 }

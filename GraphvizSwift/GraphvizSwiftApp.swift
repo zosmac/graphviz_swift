@@ -33,8 +33,8 @@ extension FocusedValues {
     @State private var attributesDocLaunched = false
 
     var body: some Scene {
-        DocumentGroup(newDocument: GraphvizDocument()) {
-            GraphvizView(document: $0.$document)
+        DocumentGroup { document in
+            GraphvizView(document: document)
                 .environment(attributesDocPage)
                 .onAppear {
                     if firstTime && !attributesDocLaunched {
@@ -43,6 +43,8 @@ extension FocusedValues {
                         openWindow(id: "AttributesDocView")
                     }
                 }
+        } makeDocument: { configuration, _ in
+            GraphvizDocument(configuration: configuration)
         }
         .commands {
             ToolbarCommands()
