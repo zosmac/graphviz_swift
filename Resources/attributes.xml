@@ -16,7 +16,6 @@
             <p>
                 See <a href="#attributes">Attributes</a> for the name and type of each attribute (strings representing legal values of that type), and where applicable any restrictions on the use of the attribute.
             </p>
-                To edit a layout file directly, select the "GV" view type.
             <p>
                 Note that attribute names are case-sensitive. This is usually true for attribute values as well, unless noted.
             </p>
