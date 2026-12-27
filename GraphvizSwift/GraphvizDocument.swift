@@ -28,7 +28,7 @@ final class GraphvizDocument: Document {
 
     let configuration: URLDocumentConfiguration
     var text = ""
-    
+
     @MainActor
     init(configuration: URLDocumentConfiguration) {
         self.configuration = configuration

@@ -11,13 +11,13 @@ import UniformTypeIdentifiers
 /// GraphvizView displays the rendered graph and the attributes and file contents inspectors.
 struct GraphvizView: View {
     @AppStorage("textSize") private var textSize = defaultTextSize
-    
+
     @Environment(
         \.documentConfiguration
     ) private var configuration: DocumentConfiguration?
-    
+
     @Binding var text: String
-    
+
     @State private var viewType = UserDefaults.standard.string(
         forKey: "viewType"
     ) ?? defaultViewType

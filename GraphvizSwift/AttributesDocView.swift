@@ -80,7 +80,7 @@ final class AttributesDocPage {
             } catch { print(error) }
         }
     }
-    
+
     func attributes() {
         Task {
             do {
@@ -90,7 +90,7 @@ final class AttributesDocPage {
             } catch { print(error) }
         }
     }
-    
+
     func types() {
         Task {
             do {

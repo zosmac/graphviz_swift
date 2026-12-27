@@ -14,7 +14,7 @@ final class Graph {
     var text: String
     var attributes: Attributes
     var settings: [[String: String]]
-    
+
     init(text: Binding<String>) {
         print("6")
         var settings = Array(repeating: [String: String](), count: kindMax)

@@ -557,7 +557,7 @@
         </xsd:annotation>
         <xsd:list itemType="point" />
     </xsd:simpleType>
-    
+
     <xsd:simpleType name="point_pointList">
         <xsd:annotation>
             <xsd:documentation>

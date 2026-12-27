@@ -217,7 +217,7 @@ final class ParsedAttributes: Sendable {
                 kinds[AGEDGE].append(ParsedAttribute(copy: attribute, kind: AGEDGE, dflt))
             }
         }
-        
+
         documentation += "\n<h1 id=\"attributetypes\"><a href=\"https://graphviz.org/docs/attr-types/\">Attribute Types</a></h1>\n"
         for key in delegate.simpleTypeDoc.keys.sorted() {
             // print(key)
