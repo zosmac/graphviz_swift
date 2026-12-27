@@ -12,7 +12,6 @@ import WebKit
 struct ViewByType: View {
     @AppStorage("textSize") private var textSize = defaultTextSize
 
-    @Bindable var document: GraphvizDocument
     let viewType: String
     @Binding var rendering: Data
     @Binding var zoomScale: CGFloat

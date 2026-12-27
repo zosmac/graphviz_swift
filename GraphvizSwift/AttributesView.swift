@@ -13,13 +13,14 @@ struct AttributesView: View {
     @Environment(\.appearsActive) private var appearsActive
     @Environment(AttributesDocPage.self) var attributesDocPage
 
-    @Binding var attributes: Attributes?
+    @Bindable var graph: Graph
     @Binding var settings: [[String: String]]
 
-    @State private var kind: Int = AGRAPH
+    @State private var kind = AGRAPH
     @State private var row: Attribute.ID?
 
     var body: some View {
+        @State var attributes = graph.attributes.kinds[kind]
         VStack(spacing: 0) {
             HStack {
                 Button("Graph", systemImage: "rectangle.2.swap") {
@@ -40,45 +41,30 @@ struct AttributesView: View {
             .background(Rectangle().fill(Color.accentColor.opacity(0.3)))
             .focusedSceneValue(\.attributesKind, $kind)
 
-            if let attributes = attributes?.kinds[kind] {
-                ScrollViewReader { proxy in
-                    Table(attributes, selection: $row) {
-                        TableColumn("Attribute", value: \.name)
-                        TableColumn("Value") { attribute in
-                            if attribute.enumeration == nil {
-                                ValueView(
-                                    settings: $settings,
-                                    kind: kind,
-                                    attribute: attribute,
-                                    label: attribute.defaultValue ?? "",
-                                    value: attribute.value
-                                )  //, isDisabled: !attribute.value.isEmpty)
-                            } else {
-                                EnumerationView(
-                                    settings: $settings,
-                                    kind: kind,
-                                    attribute: attribute,
-                                    value: attribute.value
-                                )
-                            }
+            ScrollViewReader { proxy in
+                Table(attributes, selection: $row) {
+                    TableColumn("Attribute", value: \.name)
+                    TableColumn("Value") { attribute in
+                        if attribute.enumeration == nil {
+                            ValueView(
+                                settings: $settings,
+                                kind: kind,
+                                attribute: attribute,
+                                label: attribute.defaultValue ?? "",
+                                value: attribute.value
+                            )  //, isDisabled: !attribute.value.isEmpty)
+                        } else {
+                            EnumerationView(
+                                settings: $settings,
+                                kind: kind,
+                                attribute: attribute,
+                                value: attribute.value
+                            )
                         }
                     }
-                    .onChange(of: appearsActive) {
-                        if $1 {
-                            if let index = attributes.firstIndex(where: {
-                                $0.id == row
-                            }) {
-                                proxy.scrollTo(
-                                    attributes[index].id,
-                                    anchor: .center
-                                )
-                            } else {
-                                proxy.scrollTo(attributes[0].id, anchor: .top)
-                            }
-                            docPagePosition(attributes: attributes, row: row)
-                        }
-                    }
-                    .onChange(of: kind, initial: true) {
+                }
+                .onChange(of: appearsActive) {
+                    if $1 {
                         if let index = attributes.firstIndex(where: {
                             $0.id == row
                         }) {
@@ -91,11 +77,27 @@ struct AttributesView: View {
                         }
                         docPagePosition(attributes: attributes, row: row)
                     }
-                    .onChange(of: row) {
-                        proxy.scrollTo($1, anchor: .center)
-                        docPagePosition(attributes: attributes, row: $1)
-                    }
                 }
+                .onChange(of: kind) {
+                    if let index = attributes.firstIndex(where: {
+                        $0.id == row
+                    }) {
+                        proxy.scrollTo(
+                            attributes[index].id,
+                            anchor: .center
+                        )
+                    } else {
+                        proxy.scrollTo(attributes[0].id, anchor: .top)
+                    }
+                    docPagePosition(attributes: attributes, row: row)
+                }
+                .onChange(of: row) {
+                    proxy.scrollTo($1, anchor: .center)
+                    docPagePosition(attributes: attributes, row: $1)
+                }
+//                onChange(of: graph.text) {
+//                    attributes = graph.attributes.kinds[kind]
+//                }
             }
             Spacer()
         }
@@ -138,7 +140,11 @@ struct ValueView: View {
         //            .disabled(isDisabled)
             .onSubmit {
                 if let kind {
-                    settings[kind][attribute.name] = value
+                    if value == "" {
+                        settings[kind].removeValue(forKey: attribute.name)
+                    } else {
+                        settings[kind][attribute.name] = value
+                    }
                 }
             }
     }
@@ -160,7 +166,11 @@ struct EnumerationView: View {
         .labelsHidden()
         .onChange(of: value) {
             if let kind {
-                settings[kind][attribute.name] = value
+                if value == "" {
+                    settings[kind].removeValue(forKey: attribute.name)
+                } else {
+                    settings[kind][attribute.name] = value
+                }
             }
         }
     }

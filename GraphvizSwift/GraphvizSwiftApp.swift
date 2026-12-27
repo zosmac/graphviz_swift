@@ -34,15 +34,19 @@ extension FocusedValues {
 
     var body: some Scene {
         DocumentGroup { document in
-            GraphvizView(document: document)
-                .environment(attributesDocPage)
-                .onAppear {
-                    if firstTime && !attributesDocLaunched {
-                        attributesDocLaunched = true
-                        firstTime = false
-                        openWindow(id: "AttributesDocView")
-                    }
+            //            GraphvizView(document: document)
+            GraphvizView(text: Binding(
+                get: { print("4"); return document.text },
+                set: { print("5"); document.text = $0 }
+            ))
+            .environment(attributesDocPage)
+            .onAppear {
+                if firstTime && !attributesDocLaunched {
+                    attributesDocLaunched = true
+                    firstTime = false
+                    openWindow(id: "AttributesDocView")
                 }
+            }
         } makeDocument: { configuration, _ in
             GraphvizDocument(configuration: configuration)
         }

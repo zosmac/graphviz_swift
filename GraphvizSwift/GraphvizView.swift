@@ -11,16 +11,13 @@ import UniformTypeIdentifiers
 /// GraphvizView displays the rendered graph and the attributes and file contents inspectors.
 struct GraphvizView: View {
     @AppStorage("textSize") private var textSize = defaultTextSize
-
+    
     @Environment(
         \.documentConfiguration
     ) private var configuration: DocumentConfiguration?
-
-    @Bindable var document: GraphvizDocument
-
-    @State private var layoutEngine = UserDefaults.standard.string(
-        forKey: "layoutEngine"
-    ) ?? defaultLayoutEngine
+    
+    @Binding var text: String
+    
     @State private var viewType = UserDefaults.standard.string(
         forKey: "viewType"
     ) ?? defaultViewType
@@ -41,15 +38,14 @@ struct GraphvizView: View {
     @State private var isEditing = true
 
     @State private var rendering = Data()
-    @State private var attributes: Attributes?
     @State private var logMessages = LogMessages()
 
     var body: some View {
-        @Bindable var graph = Graph(text: document.text)
+        @Bindable var graph = Graph(text: $text)
 
         HSplitView {
             if isEditing {
-                TextEditor(text: $document.text)
+                TextEditor(text: $text)
                     .autocorrectionDisabled()
                     .font(
                         .system(
@@ -59,14 +55,6 @@ struct GraphvizView: View {
                     )
                     .padding(10)
                     .frame(minWidth: 200)
-                    .onChange(of: document.text) {
-                        graph = Graph(text: document.text)
-                        (rendering, logMessages, attributes) = graph.render(
-                            layoutEngine: layoutEngine,
-                            viewType: viewType,
-                            settings: settings
-                        )
-                    }
                     .gesture(
                         MagnifyGesture()
                             .onChanged {
@@ -82,7 +70,6 @@ struct GraphvizView: View {
             }
 
             ViewByType(
-                document: document,
                 viewType: viewType,
                 rendering: $rendering,
                 zoomScale: $zoomScale,
@@ -106,32 +93,30 @@ struct GraphvizView: View {
                         viewScale = 0.0
                     }
             )
-            .inspector(isPresented: $inspectorPresented) {
-                AttributesView(attributes: $attributes, settings: $settings)
-                    .inspectorColumnWidth(min: 200, ideal: 300, max: 400)
-                    .onChange(of: settings) {
-                        (rendering, logMessages, attributes) = graph.render(
-                            layoutEngine: layoutEngine,
-                            viewType: viewType,
-                            settings: settings
-                        )
-                    }
-            }
-            .onChange(of: viewType, initial: true) {
-                (rendering, logMessages, attributes) = graph.render(
-                    layoutEngine: layoutEngine,
-                    viewType: viewType,
-                    settings: settings
-                )
-            }
-            .onChange(of: layoutEngine) {
-                graph = Graph(text: document.text)
-                (rendering, logMessages, attributes) = graph.render(
-                    layoutEngine: layoutEngine,
-                    viewType: viewType,
-                    settings: settings
-                )
-            }
+        }
+        .inspector(isPresented: $inspectorPresented) {
+            AttributesView(graph: graph, settings: $settings)
+                .inspectorColumnWidth(min: 200, ideal: 300, max: 400)
+        }
+        .onChange(of: text, initial: true) {
+            graph = Graph(text: $text)
+            settings = graph.settings
+            (rendering, logMessages) = graph.render(
+                viewType: viewType,
+                settings: settings
+            )
+        }
+        .onChange(of: viewType) {
+            (rendering, logMessages) = graph.render(
+                viewType: $1,
+                settings: settings
+            )
+        }
+        .onChange(of: settings) {
+            (rendering, logMessages) = graph.render(
+                viewType: viewType,
+                settings: $1
+            )
         }
         .focusedSceneValue(\.saveViewPresented, $saveViewPresented)
         .focusedSceneValue(\.saveViewType, $viewType)
@@ -147,9 +132,6 @@ struct GraphvizView: View {
                 ) {
                     isEditing.toggle()
                 }
-            }
-            ToolbarItem(id: "Layout Engine") {
-                LayoutPicker(layoutEngine: $layoutEngine)
             }
             ToolbarItem(id: "View Type") {
                 ControlGroup("View Type") {

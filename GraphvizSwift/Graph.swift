@@ -12,20 +12,44 @@ import UniformTypeIdentifiers
 @Observable @MainActor
 final class Graph {
     var text: String
-    var attributes: Attributes!
-    let logMessages = LogMessages()
+    var attributes: Attributes
+    var settings: [[String: String]]
+    
+    init(text: Binding<String>) {
+        print("6")
+        var settings = Array(repeating: [String: String](), count: kindMax)
+        if let graph = agmemread(text.wrappedValue + "\n") {
+            defer { agclose(graph) }
+            print("GRAPH is \(graph)")
+            for kind in [AGRAPH, AGNODE, AGEDGE] {
+                var nextSymbol: UnsafeMutablePointer<Agsym_t>? = nil
+                while let symbol = agnxtattr(graph, Int32(kind), nextSymbol) {
+                    let name = String(cString: symbol.pointee.name)
+                    let value = String(cString: symbol.pointee.defval)
+                    settings[kind][name] = value
+                    nextSymbol = symbol
+                }
+            }
+            var engine = settings[AGRAPH]["layout"]
+            if engine == nil {
+                engine = UserDefaults.standard.string(forKey: "layoutEngine")
+                settings[AGRAPH]["layout"] = engine
+            }
+        }
 
-    init(text: String) {
-        self.text = text
+        self.text = text.wrappedValue
+        self.settings = settings
+        self.attributes = Attributes(applying: settings)
     }
 
-    func render(layoutEngine: String, viewType: String, settings: [[String: String]]) -> (Data, LogMessages, Attributes?) {
+    func render(viewType: String, settings: [[String: String]]) -> (Data, LogMessages) {
+        let logMessages = LogMessages()
         let logHandler = LogHandler(logMessages: logMessages)
         let data = logHandler.capture {
             print(
                 "RENDER for \(viewType) \(UTType(filenameExtension: viewType)!)"
             )
-            guard let graph = agmemread(text + "\n") else { return Data() }
+            guard let graph = agmemread(self.text + "\n") else { return Data() }
             defer { agclose(graph) }
             print("GRAPH is \(graph)")
 
@@ -45,21 +69,9 @@ final class Graph {
                 }
             }
 
-            var settings = Array(repeating: [String: String](), count: kindMax)
-            for kind in [AGRAPH, AGNODE, AGEDGE] {
-                var nextSymbol: UnsafeMutablePointer<Agsym_t>? = nil
-                while let symbol = agnxtattr(graph, Int32(kind), nextSymbol) {
-                    let name = String(cString: symbol.pointee.name)
-                    let value = String(cString: symbol.pointee.defval)
-                    settings[kind][name] = value
-                    nextSymbol = symbol
-                }
-            }
-            // if layout engine not set in graph, apply value from app settings to the layout attribute for the graph
             var engine = settings[AGRAPH]["layout"]
             if engine == nil {
-                engine = layoutEngine
-                settings[AGRAPH]["layout"] = engine
+                engine = self.settings[AGRAPH]["layout"]
             }
             attributes = Attributes(applying: settings)
 
@@ -86,6 +98,6 @@ final class Graph {
             }
             return Data()
         } as! Data
-        return (data, logMessages, attributes)
+        return (data, logMessages)
     }
 }

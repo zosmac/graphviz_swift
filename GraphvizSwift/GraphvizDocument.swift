@@ -27,11 +27,12 @@ final class GraphvizDocument: Document {
     static let writableContentTypes: [UTType] = [.gv, .canon]
 
     let configuration: URLDocumentConfiguration
-    var text: String
+    var text = ""
     
+    @MainActor
     init(configuration: URLDocumentConfiguration) {
         self.configuration = configuration
-        self.text = ""
+        print("3")
     }
 
     func reader(configuration: sending ReadConfiguration) -> sending FileWrapperDocumentReader<String> {
@@ -40,12 +41,14 @@ final class GraphvizDocument: Document {
                     else {
                 throw CocoaError(.fileReadCorruptFile)
             }
+            print("1")
             return String(decoding: data, as: UTF8.self)
         }
     }
 
     @MainActor
     func apply(snapshot: sending String, previous: sending String?) async throws {
+        print("2")
         text = snapshot
     }
 
