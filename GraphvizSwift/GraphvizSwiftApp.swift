@@ -34,11 +34,40 @@ extension FocusedValues {
 
     var body: some Scene {
         DocumentGroup { document in
-            //            GraphvizView(document: document)
-            GraphvizView(text: Binding(
-                get: { print("4"); return document.text },
-                set: { print("5"); document.text = $0 }
-            ))
+            GraphvizView(
+                text: Binding(
+                    get: {
+                        document.text
+                    },
+                    set: {
+                        document.text = $0
+                    }
+                ),
+                viewType: document.viewType,
+                settings: document.settings,
+//                graph: Graph(
+//                    text: document.text,
+//                    viewType: document.viewType,
+//                    settings: document.settings
+//                )
+                graph: Binding(
+                    get: {
+                        if document.graph == nil {
+                            document.graph = Graph(
+                                text: document.text,
+                                viewType: document.viewType,
+                                settings: document.settings
+                            )
+                        }
+//                        print("get document graph for view")
+                        return document.graph!
+                    },
+                    set: {
+//                        print("set document graph for view")
+                        document.graph = $0
+                    }
+                ),
+            )
             .environment(attributesDocPage)
             .onAppear {
                 if firstTime && !attributesDocLaunched {
@@ -47,7 +76,7 @@ extension FocusedValues {
                     openWindow(id: "AttributesDocView")
                 }
             }
-        } makeDocument: { configuration, _ in
+        } makeDocument: { configuration, context in
             GraphvizDocument(configuration: configuration)
         }
         .commands {
@@ -97,7 +126,7 @@ extension FocusedValues {
                 }
             }
         }
-        .defaultSize(width: 800, height: 600)
+        .defaultSize(width: 900, height: 600)
         .defaultPosition(UnitPoint(x: 0.4, y: 0.1))
 
         UtilityWindow("Attributes Documentation", id: "AttributesDocView") {

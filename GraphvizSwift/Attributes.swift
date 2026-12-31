@@ -97,7 +97,7 @@ final class ParsedAttribute: Comparable {
 
 /// Attributes holds the attribute settings for a graph.
 struct Attributes {
-    let kinds: [[Attribute]]  // by kind: AGRAPH, AGNODE, AGEDGE
+    var kinds: [[Attribute]]  // by kind: AGRAPH, AGNODE, AGEDGE
 
     @MainActor
     init(applying settings: [[AnyHashable: Any]]) {

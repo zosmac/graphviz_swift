@@ -13,14 +13,13 @@ struct AttributesView: View {
     @Environment(\.appearsActive) private var appearsActive
     @Environment(AttributesDocPage.self) var attributesDocPage
 
-    @Bindable var graph: Graph
+//    @Bindable var graph: Graph
+    var attributes: [Attribute]
     @Binding var settings: [[String: String]]
-
-    @State private var kind = AGRAPH
-    @State private var row: Attribute.ID?
+    @Binding var kind: Int
+    @Binding var row: Attribute.ID?
 
     var body: some View {
-        @State var attributes = graph.attributes.kinds[kind]
         VStack(spacing: 0) {
             HStack {
                 Button("Graph", systemImage: "rectangle.2.swap") {
@@ -72,7 +71,7 @@ struct AttributesView: View {
                                 attributes[index].id,
                                 anchor: .center
                             )
-                        } else {
+                        } else if !attributes.isEmpty {
                             proxy.scrollTo(attributes[0].id, anchor: .top)
                         }
                         docPagePosition(attributes: attributes, row: row)
@@ -95,9 +94,6 @@ struct AttributesView: View {
                     proxy.scrollTo($1, anchor: .center)
                     docPagePosition(attributes: attributes, row: $1)
                 }
-//                onChange(of: graph.text) {
-//                    attributes = graph.attributes.kinds[kind]
-//                }
             }
             Spacer()
         }

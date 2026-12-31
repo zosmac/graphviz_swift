@@ -12,23 +12,15 @@ import UniformTypeIdentifiers
 struct GraphvizView: View {
     @AppStorage("textSize") private var textSize = defaultTextSize
 
-    @Environment(
-        \.documentConfiguration
-    ) private var configuration: DocumentConfiguration?
-
     @Binding var text: String
+    @State var viewType: String
+    @State var settings: [[String: String]]
+    @Binding var graph: Graph
 
-    @State private var viewType = UserDefaults.standard.string(
-        forKey: "viewType"
-    ) ?? defaultViewType
-    @State private var settings = Array(
-        repeating: [String: String](),
-        count: kindMax
-    )
-    @State private var zoomScale: CGFloat = 1.0
-    @State private var viewScale: CGFloat = 0.0
     @State private var zoomText: CGFloat = 1.0
     @State private var viewText: CGFloat = 0.0
+    @State private var zoomScale: CGFloat = 1.0
+    @State private var viewScale: CGFloat = 0.0
     @State private var viewSize: CGFloat = 0.0
 
     @State private var sizeToFit = true
@@ -37,12 +29,12 @@ struct GraphvizView: View {
     @State private var messagePresented = false
     @State private var isEditing = true
 
-    @State private var rendering = Data()
-    @State private var logMessages = LogMessages()
+    @State private var kind = AGRAPH
+    @State private var row: Attribute.ID?
 
     var body: some View {
-        @Bindable var graph = Graph(text: $text)
-
+//        Self._printChanges()
+//        return HSplitView {
         HSplitView {
             if isEditing {
                 TextEditor(text: $text)
@@ -70,13 +62,14 @@ struct GraphvizView: View {
             }
 
             ViewByType(
+                graph: graph,
                 viewType: viewType,
-                rendering: $rendering,
                 zoomScale: $zoomScale,
                 viewScale: $viewScale,
                 viewSize: $viewSize
             )
             .frame(
+                idealWidth: 400,
                 maxWidth: .infinity,
                 maxHeight: .infinity,
                 alignment: .topLeading
@@ -95,33 +88,59 @@ struct GraphvizView: View {
             )
         }
         .inspector(isPresented: $inspectorPresented) {
-            AttributesView(graph: graph, settings: $settings)
-                .inspectorColumnWidth(min: 200, ideal: 300, max: 400)
-        }
-        .onChange(of: text, initial: true) {
-            graph = Graph(text: $text)
-            settings = graph.settings
-            (rendering, logMessages) = graph.render(
-                viewType: viewType,
-                settings: settings
+            AttributesView(
+                attributes: graph.attributes.kinds[kind], //Binding(
+//                    get: {
+//                        graph.attributes.kinds[kind] // ?? [Attribute]()
+//                    },
+//                    set: {
+//                        graph.attributes.kinds[kind] = $0
+//                    }
+//                ),
+                settings: $settings,
+                kind: $kind,
+                row: $row
             )
+            .inspectorColumnWidth(min: 200, ideal: 300, max: 400)
+        }
+        .onChange(of: text) {
+            print("text changed")
+            let g = Graph(text: $1, viewType: viewType, settings: settings)
+            for (kind, settings) in graph.settings.enumerated() {
+                for (key, value) in g.settings[kind] {
+                    if settings[key] != value {
+                        print("update: \(key): \(String(describing: settings[key])) -> \(value)")
+                    }
+                }
+            }
+            graph.text = g.text
+            graph.settings = g.settings
+            graph.attributes = g.attributes
+            graph.rendering = g.rendering
+            graph.logMessages = g.logMessages
         }
         .onChange(of: viewType) {
-            (rendering, logMessages) = graph.render(
-                viewType: $1,
-                settings: settings
-            )
+            print("view type changed")
+            let g = Graph(text: graph.text, viewType: $1, settings: settings)
+            graph.text = g.text
+            graph.settings = g.settings
+            graph.attributes = g.attributes
+            graph.rendering = g.rendering
+            graph.logMessages = g.logMessages
         }
         .onChange(of: settings) {
-            (rendering, logMessages) = graph.render(
-                viewType: viewType,
-                settings: $1
-            )
+            print("settings changed")
+            let g = Graph(text: graph.text, viewType: viewType, settings: $1)
+            graph.text = g.text
+            graph.settings = g.settings
+            graph.attributes = g.attributes
+            graph.rendering = g.rendering
+            graph.logMessages = g.logMessages
         }
         .focusedSceneValue(\.saveViewPresented, $saveViewPresented)
         .focusedSceneValue(\.saveViewType, $viewType)
         .sheet(isPresented: $saveViewPresented) {
-            SaveViewSheet(viewType: viewType, rendering: rendering)
+            SaveViewSheet(viewType: viewType, rendering: graph.rendering)
         }
         .toolbarBackground(Color.accentColor.opacity(0.3))
         .toolbar(id: "GraphvizViewToolbar") {
@@ -162,18 +181,18 @@ struct GraphvizView: View {
                         systemImage: "exclamationmark.message"
                     ) {
                         messagePresented =
-                        logMessages.block.isEmpty
+                        graph.logMessages.block.isEmpty
                         ? false : !messagePresented
                     }
                     .foregroundStyle(
-                        logMessages.block.isEmpty ? .secondary : Color.red
+                        graph.logMessages.block.isEmpty ? .secondary : Color.red
                     )
                     .popover(
                         isPresented: $messagePresented,
                         arrowEdge: .leading
                     ) {
                         ScrollView {
-                            Text(logMessages.block)
+                            Text(graph.logMessages.block)
                                 .foregroundStyle(Color.accentColor)
                         }
                         .frame(minWidth: 200)
